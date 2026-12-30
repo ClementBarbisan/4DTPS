@@ -1,0 +1,71 @@
+{
+  "format": "4DSpace animation",
+  "version": 1,
+  "length": 12,
+  "tracks": [
+    {
+      "object": "",
+      "component": "Transform",
+      "field": "Position",
+      "keys": [
+        {
+          "time": 0,
+          "value": [-5, 0.84906363, 9, 0],
+          "ease": "linear"
+        },
+        {
+          "time": 5.5,
+          "value": [5, 0.84906363, 9, 0],
+          "ease": "linear"
+        },
+        {
+          "time": 6,
+          "value": [5, 0.84906363, 9, 0],
+          "ease": "linear"
+        },
+        {
+          "time": 11.5,
+          "value": [-5, 0.84906363, 9, 0],
+          "ease": "linear"
+        },
+        {
+          "time": 12,
+          "value": [-5, 0.84906363, 9, 0],
+          "ease": "linear"
+        }
+      ]
+    },
+    {
+      "object": "",
+      "component": "Transform",
+      "field": "Rotation",
+      "keys": [
+        {
+          "time": 0,
+          "value": [0, 90, 0, 0, 0, 0],
+          "ease": "linear"
+        },
+        {
+          "time": 5.5,
+          "value": [0, 90, 0, 0, 0, 0],
+          "ease": "linear"
+        },
+        {
+          "time": 6,
+          "value": [0, 270, 0, 0, 0, 0],
+          "ease": "linear"
+        },
+        {
+          "time": 11.5,
+          "value": [0, 270, 0, 0, 0, 0],
+          "ease": "linear"
+        },
+        {
+          "time": 12,
+          "value": [0, 450, 0, 0, 0, 0],
+          "ease": "linear"
+        }
+      ]
+    }
+  ]
+}

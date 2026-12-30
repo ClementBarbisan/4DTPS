@@ -1,0 +1,778 @@
+{
+ "format": "4DSpace scene",
+ "version": 1,
+ "name": "Sounds",
+ "environment": {},
+ "objects": [
+  {
+   "id": 1,
+   "name": "Sun",
+   "active": true,
+   "position": [
+    0,
+    10,
+    0,
+    0
+   ],
+   "rotation": [
+    -30,
+    0,
+    -40,
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "components": [
+    {
+     "type": "Light",
+     "enabled": true,
+     "Intensity": 2.2
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": 2,
+   "name": "Player",
+   "active": true,
+   "position": [
+    0,
+    0.6,
+    -7,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "components": [
+    {
+     "type": "Collider",
+     "enabled": true,
+     "Shape": "Hypersphere",
+     "Size": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "Radius": 0.5,
+     "Friction": 0,
+     "Bounciness": 0,
+     "Is Trigger": false
+    },
+    {
+     "type": "Rigidbody",
+     "enabled": true,
+     "Mass": 5,
+     "Linear Damping": 0,
+     "Angular Damping": 0.3,
+     "Gravity Scale": 1,
+     "Kinematic": false,
+     "Freeze Rotation": true,
+     "Start Velocity": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "Start Spin": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "FirstPersonController",
+     "enabled": true,
+     "Speed": 6,
+     "Sprint": 1.8,
+     "Jump": 6.5,
+     "Mouse Sensitivity": 0.12,
+     "W Per X": 0,
+     "W Per Y": 0,
+     "W Per Z": 0,
+     "VR Turn Step": 30,
+     "Show Help": true
+    }
+   ],
+   "children": [
+    {
+     "id": 3,
+     "name": "Main Camera",
+     "active": true,
+     "position": [
+      0,
+      0.9,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "components": [
+      {
+       "type": "Camera",
+       "enabled": true,
+       "Field Of View": 65,
+       "Near": 0.05,
+       "Far": 400,
+       "Ghost Opacity": 0.35,
+       "Ghost Range": 4
+      }
+     ],
+     "children": []
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "name": "Ground",
+   "active": true,
+   "position": [
+    0,
+    -0.5,
+    0,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    40,
+    1,
+    40,
+    40
+   ],
+   "components": [
+    {
+     "type": "MeshRenderer",
+     "enabled": true,
+     "Mesh": "Tesseract",
+     "Material": "Tiles"
+    },
+    {
+     "type": "Collider",
+     "enabled": true,
+     "Shape": "Box"
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": 21,
+   "name": "Music",
+   "active": true,
+   "position": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "components": [
+    {
+     "type": "AudioSource",
+     "enabled": true,
+     "Sound": "Music",
+     "Volume": 0.35,
+     "Loop": true,
+     "In The World": false
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": 22,
+   "name": "Hum",
+   "active": true,
+   "position": [
+    -6,
+    1.2,
+    1,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "components": [
+    {
+     "type": "MeshRenderer",
+     "enabled": true,
+     "Mesh": "Tesseract",
+     "Color": [
+      0.25,
+      0.6,
+      0.95,
+      1
+     ]
+    },
+    {
+     "type": "AudioSource",
+     "enabled": true,
+     "Sound": "Hum",
+     "Volume": 0.6,
+     "Loop": true,
+     "Near Distance": 1.5,
+     "Far Distance": 14
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": 23,
+   "name": "Hidden Hum",
+   "active": true,
+   "position": [
+    6,
+    1.2,
+    1,
+    4
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "components": [
+    {
+     "type": "MeshRenderer",
+     "enabled": true,
+     "Mesh": "24-Cell",
+     "Color": [
+      0.95,
+      0.45,
+      0.3,
+      1
+     ]
+    },
+    {
+     "type": "AudioSource",
+     "enabled": true,
+     "Sound": "Hum",
+     "Volume": 0.9,
+     "Pitch": 1.5,
+     "Loop": true,
+     "Near Distance": 1.5,
+     "Far Distance": 14
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": 24,
+   "name": "Ball 1",
+   "active": true,
+   "position": [
+    -2,
+    5,
+    4,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "components": [
+    {
+     "type": "MeshRenderer",
+     "enabled": true,
+     "Mesh": "Hypersphere",
+     "Color": [
+      0.9,
+      0.35,
+      0.4,
+      1
+     ]
+    },
+    {
+     "type": "Collider",
+     "enabled": true,
+     "Shape": "Hypersphere",
+     "Radius": 0.5,
+     "Bounciness": 0.92
+    },
+    {
+     "type": "Rigidbody",
+     "enabled": true,
+     "Linear Damping": 0
+    },
+    {
+     "type": "AudioSource",
+     "enabled": true,
+     "Sound": "Bounce",
+     "Pitch": 0.8,
+     "Play On Start": false,
+     "Play On Collision": true
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": 25,
+   "name": "Ball 2",
+   "active": true,
+   "position": [
+    0,
+    7,
+    4,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "components": [
+    {
+     "type": "MeshRenderer",
+     "enabled": true,
+     "Mesh": "Hypersphere",
+     "Color": [
+      0.4,
+      0.8,
+      0.5,
+      1
+     ]
+    },
+    {
+     "type": "Collider",
+     "enabled": true,
+     "Shape": "Hypersphere",
+     "Radius": 0.5,
+     "Bounciness": 0.92
+    },
+    {
+     "type": "Rigidbody",
+     "enabled": true,
+     "Linear Damping": 0
+    },
+    {
+     "type": "AudioSource",
+     "enabled": true,
+     "Sound": "Bounce",
+     "Pitch": 1,
+     "Play On Start": false,
+     "Play On Collision": true
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": 26,
+   "name": "Ball 3",
+   "active": true,
+   "position": [
+    2,
+    9,
+    4,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "components": [
+    {
+     "type": "MeshRenderer",
+     "enabled": true,
+     "Mesh": "Hypersphere",
+     "Color": [
+      0.7,
+      0.5,
+      0.95,
+      1
+     ]
+    },
+    {
+     "type": "Collider",
+     "enabled": true,
+     "Shape": "Hypersphere",
+     "Radius": 0.5,
+     "Bounciness": 0.92
+    },
+    {
+     "type": "Rigidbody",
+     "enabled": true,
+     "Linear Damping": 0
+    },
+    {
+     "type": "AudioSource",
+     "enabled": true,
+     "Sound": "Bounce",
+     "Pitch": 1.25,
+     "Play On Start": false,
+     "Play On Collision": true
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": 27,
+   "name": "Bell 1",
+   "active": true,
+   "position": [
+    -4,
+    1,
+    -2,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.8,
+    0.8,
+    0.8,
+    0.8
+   ],
+   "components": [
+    {
+     "type": "MeshRenderer",
+     "enabled": true,
+     "Mesh": "16-Cell",
+     "Color": [
+      0.85,
+      0.65,
+      0.2,
+      1
+     ]
+    },
+    {
+     "type": "LuaScript",
+     "enabled": true,
+     "Script": "Bell.lua",
+     "Properties": [
+      {
+       "name": "pitch",
+       "value": 1
+      },
+      {
+       "name": "reach",
+       "value": 2.2
+      }
+     ]
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": 28,
+   "name": "Bell 2",
+   "active": true,
+   "position": [
+    -2,
+    1,
+    -2,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.8,
+    0.8,
+    0.8,
+    0.8
+   ],
+   "components": [
+    {
+     "type": "MeshRenderer",
+     "enabled": true,
+     "Mesh": "16-Cell",
+     "Color": [
+      0.85,
+      0.65,
+      0.2,
+      1
+     ]
+    },
+    {
+     "type": "LuaScript",
+     "enabled": true,
+     "Script": "Bell.lua",
+     "Properties": [
+      {
+       "name": "pitch",
+       "value": 1.125
+      },
+      {
+       "name": "reach",
+       "value": 2.2
+      }
+     ]
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": 29,
+   "name": "Bell 3",
+   "active": true,
+   "position": [
+    0,
+    1,
+    -2,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.8,
+    0.8,
+    0.8,
+    0.8
+   ],
+   "components": [
+    {
+     "type": "MeshRenderer",
+     "enabled": true,
+     "Mesh": "16-Cell",
+     "Color": [
+      0.85,
+      0.65,
+      0.2,
+      1
+     ]
+    },
+    {
+     "type": "LuaScript",
+     "enabled": true,
+     "Script": "Bell.lua",
+     "Properties": [
+      {
+       "name": "pitch",
+       "value": 1.25
+      },
+      {
+       "name": "reach",
+       "value": 2.2
+      }
+     ]
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": 30,
+   "name": "Bell 4",
+   "active": true,
+   "position": [
+    2,
+    1,
+    -2,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.8,
+    0.8,
+    0.8,
+    0.8
+   ],
+   "components": [
+    {
+     "type": "MeshRenderer",
+     "enabled": true,
+     "Mesh": "16-Cell",
+     "Color": [
+      0.85,
+      0.65,
+      0.2,
+      1
+     ]
+    },
+    {
+     "type": "LuaScript",
+     "enabled": true,
+     "Script": "Bell.lua",
+     "Properties": [
+      {
+       "name": "pitch",
+       "value": 1.5
+      },
+      {
+       "name": "reach",
+       "value": 2.2
+      }
+     ]
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": 31,
+   "name": "Bell 5",
+   "active": true,
+   "position": [
+    4,
+    1,
+    -2,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.8,
+    0.8,
+    0.8,
+    0.8
+   ],
+   "components": [
+    {
+     "type": "MeshRenderer",
+     "enabled": true,
+     "Mesh": "16-Cell",
+     "Color": [
+      0.85,
+      0.65,
+      0.2,
+      1
+     ]
+    },
+    {
+     "type": "LuaScript",
+     "enabled": true,
+     "Script": "Bell.lua",
+     "Properties": [
+      {
+       "name": "pitch",
+       "value": 1.6667
+      },
+      {
+       "name": "reach",
+       "value": 2.2
+      }
+     ]
+    }
+   ],
+   "children": []
+  }
+ ]
+}

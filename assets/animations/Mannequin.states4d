@@ -1,0 +1,138 @@
+{
+  "start": "Stand",
+  "any": [40, 220],
+  "values": [
+    {
+      "name": "Death",
+      "kind": "trigger"
+    }
+  ],
+  "states": [
+    {
+      "name": "Stand",
+      "clip": "Humanoid/Idle",
+      "speed": 1,
+      "repeat": "loop",
+      "at": [40, 40]
+    },
+    {
+      "name": "Walk",
+      "clip": "Humanoid/Walk",
+      "speed": 1.2081419,
+      "speed_by": "Speed",
+      "repeat": "loop",
+      "at": [300, 40]
+    },
+    {
+      "name": "Run",
+      "clip": "Humanoid/Run",
+      "speed": 0.5178806,
+      "speed_by": "Speed",
+      "repeat": "loop",
+      "at": [560, 40]
+    },
+    {
+      "name": "Fall",
+      "clip": "Humanoid/Jump",
+      "speed": 1,
+      "repeat": "loop",
+      "at": [300, 220]
+    },
+    {
+      "name": "State",
+      "clip": "Death/Death",
+      "speed": 1,
+      "repeat": "once",
+      "at": [259.1986, 325.89993]
+    }
+  ],
+  "ways": [
+    {
+      "from": "Stand",
+      "to": "Walk",
+      "wait": 0,
+      "fade": 0.18,
+      "when": [
+        {
+          "value": "Speed",
+          "is": "above",
+          "number": 0.2
+        }
+      ]
+    },
+    {
+      "from": "Walk",
+      "to": "Stand",
+      "wait": 0,
+      "fade": 0.18,
+      "when": [
+        {
+          "value": "Speed",
+          "is": "below",
+          "number": 0.15
+        }
+      ]
+    },
+    {
+      "from": "Walk",
+      "to": "Run",
+      "wait": 0,
+      "fade": 0.18,
+      "when": [
+        {
+          "value": "Speed",
+          "is": "above",
+          "number": 3
+        }
+      ]
+    },
+    {
+      "from": "Run",
+      "to": "Walk",
+      "wait": 0,
+      "fade": 0.18,
+      "when": [
+        {
+          "value": "Speed",
+          "is": "below",
+          "number": 2.6999998
+        }
+      ]
+    },
+    {
+      "to": "Fall",
+      "wait": 0,
+      "fade": 0.12,
+      "when": [
+        {
+          "value": "On Ground",
+          "is": "off"
+        }
+      ]
+    },
+    {
+      "from": "Fall",
+      "to": "Stand",
+      "wait": 0,
+      "fade": 0.15,
+      "when": [
+        {
+          "value": "On Ground",
+          "is": "on"
+        }
+      ]
+    },
+    {
+      "from": "Stand",
+      "to": "State",
+      "wait": 0,
+      "fade": 0.2,
+      "when": [
+        {
+          "value": "Death",
+          "is": "on"
+        }
+      ]
+    }
+  ]
+}

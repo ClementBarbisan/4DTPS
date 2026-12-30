@@ -1,0 +1,160 @@
+{
+ "format": "4DSpace animation",
+ "version": 1,
+ "length": 6,
+ "tracks": [
+  {
+   "object": "",
+   "component": "Transform",
+   "field": "Position",
+   "keys": [
+    {
+     "time": 0,
+     "value": [
+      0,
+      2.2,
+      2.5,
+      0
+     ],
+     "ease": "smooth"
+    },
+    {
+     "time": 2,
+     "value": [
+      0,
+      2.6,
+      2.5,
+      1.1
+     ],
+     "ease": "smooth"
+    },
+    {
+     "time": 3,
+     "value": [
+      0,
+      2.2,
+      2.5,
+      0
+     ],
+     "ease": "smooth"
+    },
+    {
+     "time": 5,
+     "value": [
+      0,
+      1.8,
+      2.5,
+      -1.1
+     ],
+     "ease": "smooth"
+    },
+    {
+     "time": 6,
+     "value": [
+      0,
+      2.2,
+      2.5,
+      0
+     ],
+     "ease": "smooth"
+    }
+   ]
+  },
+  {
+   "object": "",
+   "component": "Transform",
+   "field": "Rotation",
+   "keys": [
+    {
+     "time": 0,
+     "value": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "ease": "linear"
+    },
+    {
+     "time": 6,
+     "value": [
+      0,
+      0,
+      0,
+      360,
+      0,
+      360
+     ],
+     "ease": "smooth"
+    }
+   ]
+  },
+  {
+   "object": "",
+   "component": "MeshRenderer",
+   "field": "Color",
+   "keys": [
+    {
+     "time": 0,
+     "value": [
+      0.95,
+      0.75,
+      0.2,
+      1
+     ],
+     "ease": "smooth"
+    },
+    {
+     "time": 3,
+     "value": [
+      0.9,
+      0.25,
+      0.5,
+      1
+     ],
+     "ease": "smooth"
+    },
+    {
+     "time": 6,
+     "value": [
+      0.95,
+      0.75,
+      0.2,
+      1
+     ],
+     "ease": "smooth"
+    }
+   ]
+  },
+  {
+   "object": "Glow",
+   "component": "Light",
+   "field": "Intensity",
+   "keys": [
+    {
+     "time": 0,
+     "value": [
+      0
+     ],
+     "ease": "smooth"
+    },
+    {
+     "time": 3,
+     "value": [
+      3
+     ],
+     "ease": "smooth"
+    },
+    {
+     "time": 6,
+     "value": [
+      0
+     ],
+     "ease": "smooth"
+    }
+   ]
+  }
+ ]
+}

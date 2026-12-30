@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The C++ scripts of this project. Written by the 4DSpace editor, which overwrites changes made here. -->
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals"><ProjectGuid>{7B0C2F0E-4D4D-4D4D-9A11-4D5FACE00002}</ProjectGuid><WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion></PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration"><ConfigurationType>DynamicLibrary</ConfigurationType><PlatformToolset>$(DefaultPlatformToolset)</PlatformToolset><CharacterSet>Unicode</CharacterSet><UseDebugLibraries>false</UseDebugLibraries></PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <Sdk>C:/Git/4DEditor/bin/Release/sdk</Sdk>
+    <OutDir>$(ProjectDir)obj\scripts\$(Configuration)$(ForGame)\</OutDir>
+    <IntDir>$(OutDir)parts\</IntDir>
+    <TargetName>Scripts</TargetName>
+    <LinkIncremental>false</LinkIncremental>
+    <Symbols>$(IntDir)Scripts_$([System.DateTime]::Now.ToString("HHmmssfff")).pdb</Symbols>
+    <LocalDebuggerCommand>C:\Git\4DEditor\bin\Release\4DSpace.exe</LocalDebuggerCommand>
+    <LocalDebuggerCommandArguments>--project &quot;$(ProjectDir).&quot;</LocalDebuggerCommandArguments>
+    <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <LanguageStandard>stdcpp17</LanguageStandard><WarningLevel>Level3</WarningLevel><MultiProcessorCompilation>true</MultiProcessorCompilation><DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <AdditionalIncludeDirectories>$(Sdk);assets\scripts;obj\scripts\headers</AdditionalIncludeDirectories>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <PreprocessorDefinitions>NOMINMAX;_CRT_SECURE_NO_WARNINGS;NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <!-- In the editor a debugger can follow every line; games get the fast version. -->
+      <Optimization Condition="'$(ForGame)'==''">Disabled</Optimization>
+      <Optimization Condition="'$(ForGame)'!=''">MaxSpeed</Optimization>
+      <PrecompiledHeader>Use</PrecompiledHeader><PrecompiledHeaderFile>4DSpace.h</PrecompiledHeaderFile><ForcedIncludeFiles>4DSpace.h</ForcedIncludeFiles>
+    </ClCompile>
+    <Link><SubSystem>Windows</SubSystem><AdditionalDependencies>$(Sdk)\4DSpace.lib;%(AdditionalDependencies)</AdditionalDependencies><DelayLoadDLLs>4DSpace.exe</DelayLoadDLLs><ProgramDatabaseFile>$(Symbols)</ProgramDatabaseFile><GenerateDebugInformation>true</GenerateDebugInformation><AdditionalOptions>/ignore:4199 %(AdditionalOptions)</AdditionalOptions></Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="$(Sdk)\Library.cpp"><PrecompiledHeader>Create</PrecompiledHeader></ClCompile>
+    <ClCompile Include="assets\scripts\CollideOther.cpp"><ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName></ClCompile>
+    <ClCompile Include="assets\scripts\Player.cpp"><ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName></ClCompile>
+    <ClCompile Include="assets\scripts\ShootScript.cpp"><ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName></ClCompile>
+    <ClInclude Include="assets\scripts\CollideOther.h" />
+    <ClInclude Include="assets\scripts\Player.h" />
+    <ClInclude Include="assets\scripts\ShootScript.h" />
+    <None Include="$(Sdk)\4DSpace.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

@@ -1,0 +1,179 @@
+{
+ "format": "4DSpace animation",
+ "version": 1,
+ "length": 12.8,
+ "tracks": [
+  {
+   "object": "",
+   "component": "Transform",
+   "field": "Position",
+   "keys": [
+    {
+     "time": 0,
+     "value": [
+      -3,
+      1,
+      7,
+      0
+     ],
+     "ease": "linear"
+    },
+    {
+     "time": 3.2,
+     "value": [
+      3,
+      1,
+      7,
+      0
+     ],
+     "ease": "linear"
+    },
+    {
+     "time": 6.4,
+     "value": [
+      3,
+      1,
+      12,
+      0
+     ],
+     "ease": "linear"
+    },
+    {
+     "time": 9.6,
+     "value": [
+      -3,
+      1,
+      12,
+      0
+     ],
+     "ease": "linear"
+    },
+    {
+     "time": 12.8,
+     "value": [
+      -3,
+      1,
+      7,
+      0
+     ],
+     "ease": "linear"
+    }
+   ]
+  },
+  {
+   "object": "",
+   "component": "Transform",
+   "field": "Rotation",
+   "keys": [
+    {
+     "time": 0,
+     "value": [
+      0,
+      90,
+      0,
+      0,
+      0,
+      0
+     ],
+     "ease": "linear"
+    },
+    {
+     "time": 3.0,
+     "value": [
+      0,
+      90,
+      0,
+      0,
+      0,
+      0
+     ],
+     "ease": "smooth"
+    },
+    {
+     "time": 3.2,
+     "value": [
+      0,
+      180,
+      0,
+      0,
+      0,
+      0
+     ],
+     "ease": "linear"
+    },
+    {
+     "time": 6.2,
+     "value": [
+      0,
+      180,
+      0,
+      0,
+      0,
+      0
+     ],
+     "ease": "smooth"
+    },
+    {
+     "time": 6.4,
+     "value": [
+      0,
+      270,
+      0,
+      0,
+      0,
+      0
+     ],
+     "ease": "linear"
+    },
+    {
+     "time": 9.4,
+     "value": [
+      0,
+      270,
+      0,
+      0,
+      0,
+      0
+     ],
+     "ease": "smooth"
+    },
+    {
+     "time": 9.6,
+     "value": [
+      0,
+      360,
+      0,
+      0,
+      0,
+      0
+     ],
+     "ease": "linear"
+    },
+    {
+     "time": 12.6,
+     "value": [
+      0,
+      360,
+      0,
+      0,
+      0,
+      0
+     ],
+     "ease": "smooth"
+    },
+    {
+     "time": 12.8,
+     "value": [
+      0,
+      450,
+      0,
+      0,
+      0,
+      0
+     ],
+     "ease": "smooth"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+{"kind": "material", "nodes": [
+{"id": 1, "type": "Position", "x": 0, "y": 0}, {"id": 2, "type": "Rotate 4D", "x": 210, "y": 0, "plane": 3}, {"id": 3, "type": "Time", "x": 0, "y": 130, "inputs": [[15, 0, 0, 0]]},
+{"id": 4, "type": "Noise", "x": 420, "y": 0, "inputs": [[0, 0, 0, 0], [3, 0, 0, 0], [1, 0, 0, 0]]}, {"id": 5, "type": "Color", "x": 420, "y": 200, "value": [0.12, 0.03, 0.02, 1], "exposed": true, "name": "rock"},
+{"id": 6, "type": "Color", "x": 420, "y": 370, "value": [1, 0.35, 0.05, 1], "exposed": true, "name": "glow"}, {"id": 7, "type": "Mix", "x": 640, "y": 60}, {"id": 8, "type": "Material Output", "x": 860, "y": 60}],
+"links": [[1, 0, 2, 0], [3, 0, 2, 1], [2, 0, 4, 0], [5, 0, 7, 0], [6, 0, 7, 1], [4, 0, 7, 2], [7, 0, 8, 0], [7, 0, 8, 1]]}

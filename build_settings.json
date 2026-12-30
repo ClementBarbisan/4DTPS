@@ -1,0 +1,10 @@
+{
+  "name": "4DTPS",
+  "fullscreen": false,
+  "vr": false,
+  "join": "",
+  "platform": "windows",
+  "vulkan": true,
+  "start": "scenes/TPSMulti.scene4d",
+  "scenes": ["scenes/TPSMulti.scene4d"]
+}

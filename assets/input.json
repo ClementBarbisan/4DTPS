@@ -1,0 +1,50 @@
+{
+  "w": {
+    "mode": "glide",
+    "step": 0.5,
+    "speed": 1,
+    "drift": false
+  },
+  "actions": [
+    {
+      "name": "Move Right",
+      "bindings": ["D", "-A", "PadLeftX", "VRLeftX"]
+    },
+    {
+      "name": "Move Forward",
+      "bindings": ["W", "-S", "PadLeftY", "VRLeftY"]
+    },
+    {
+      "name": "Move W",
+      "bindings": ["E", "-Q", "PadRB", "-PadLB", "VRRightY"]
+    },
+    {
+      "name": "Look Right",
+      "bindings": ["MouseX", "PadRightX", "VRRightX"]
+    },
+    {
+      "name": "Look Up",
+      "bindings": ["-MouseY", "PadRightY"]
+    },
+    {
+      "name": "Turn Into W",
+      "bindings": ["MouseRight+MouseX", "PadLT+PadRightX", "VRX+VRRightX"]
+    },
+    {
+      "name": "Jump",
+      "bindings": ["Space", "PadA", "VRA"]
+    },
+    {
+      "name": "Run",
+      "bindings": ["Shift", "PadLS", "VRLeftStick"]
+    },
+    {
+      "name": "Throw",
+      "bindings": ["MouseLeft", "PadRT", "VRRightTrigger"]
+    },
+    {
+      "name": "Straighten",
+      "bindings": ["R", "PadY", "VRB"]
+    }
+  ]
+}

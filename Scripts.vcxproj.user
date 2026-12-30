@@ -2,6 +2,6 @@
 <Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-    <LocalDebuggerCommandArgumentsHistory>--project "C:\Users\cbarb\Documents\4DSpace Projects\MultiFPS\."|</LocalDebuggerCommandArgumentsHistory>
+    <LocalDebuggerCommandArgumentsHistory>--project "C:\Users\cbarb\Documents\4DSpace Projects\MultiFPS\."|--project "C:\Users\cbarb\Documents\4DSpace Projects\4DTPS\."|</LocalDebuggerCommandArgumentsHistory>
   </PropertyGroup>
 </Project>

@@ -1,5 +1,6 @@
 #include "Shoot.h"
 #include "Player.h"
+#include "ShootAnimation.h"
 
 SCRIPT(Shoot)
 
@@ -21,6 +22,7 @@ void Shoot::OnInput(Scene& scene, const InputEvent& e) {
     if (e.action != "Shoot") return;
     if (e.phase == InputEvent::Start) {
         QueryFilter others; others.ignore = { owner };      // not myself
+        if (mainCamera) ShootAnimation::Play(scene, mainCamera->WorldPosition() + mainCamera->Forward() * 250);
         if (mainCamera && Raycast(scene, mainCamera->WorldPosition(), mainCamera->Forward(), 250, hit, 0, others) && hit.object)     // the line stays for 2 seconds
         {
             LOG_INFO("Hit %s", hit.object->name.c_str());

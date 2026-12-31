@@ -38,10 +38,12 @@
     <ClCompile Include="assets\scripts\CollideOther.cpp"><ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName></ClCompile>
     <ClCompile Include="assets\scripts\Player.cpp"><ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName></ClCompile>
     <ClCompile Include="assets\scripts\Shoot.cpp"><ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName></ClCompile>
+    <ClCompile Include="assets\scripts\ShootAnimation.cpp"><ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName></ClCompile>
     <ClCompile Include="assets\scripts\ShootScript.cpp"><ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName></ClCompile>
     <ClInclude Include="assets\scripts\CollideOther.h" />
     <ClInclude Include="assets\scripts\Player.h" />
     <ClInclude Include="assets\scripts\Shoot.h" />
+    <ClInclude Include="assets\scripts\ShootAnimation.h" />
     <ClInclude Include="assets\scripts\ShootScript.h" />
     <None Include="$(Sdk)\4DSpace.h" />
   </ItemGroup>

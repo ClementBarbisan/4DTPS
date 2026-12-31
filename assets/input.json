@@ -45,6 +45,11 @@
     {
       "name": "Straighten",
       "bindings": ["R", "PadY", "VRB"]
+    },
+    {
+      "name": "Shoot",
+      "axis": false,
+      "bindings": ["MouseLeft"]
     }
   ]
 }

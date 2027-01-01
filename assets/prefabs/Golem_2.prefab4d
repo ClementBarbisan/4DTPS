@@ -41,6 +41,7 @@
       "type": "Collider",
       "enabled": true,
       "Shape": "Convex (from mesh)",
+      "Center": [0, 0, 0, 0],
       "Size": [1, 1, 1, 1],
       "Radius": 0.5,
       "Friction": 0.5,
@@ -117,29 +118,10 @@
       "Jump Height": 6.5,
       "Body": {
         "ref": "1"
+      },
+      "Weapon": {
+        "ref": "3"
       }
-    },
-    {
-      "type": "Shoot",
-      "enabled": true,
-      "Speed": 90,
-      "Particle": "Sparks"
-    },
-    {
-      "type": "Arsenal",
-      "enabled": true,
-      "Weapon 1": "Pistol",
-      "Weapon 2": "Revolver",
-      "Weapon 3": "SMG",
-      "Weapon 4": "Assault Rifle",
-      "Weapon 5": "Shotgun",
-      "Weapon 6": "Sniper Rifle"
-    },
-    {
-      "type": "ShootAnimation",
-      "enabled": true,
-      "Raise Time": 0.08,
-      "Hold Time": 0.6
     }
   ],
   "children": [
@@ -397,9 +379,7 @@
           "changed": []
         }
       ],
-      "changed": [
-        "+BoneAttachment"
-      ],
+      "changed": ["+BoneAttachment"],
       "without": []
     },
     {

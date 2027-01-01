@@ -1,6 +1,5 @@
 #include "Player.h"
-#include "Shoot.h"
-#include "ShootScript.h"
+#include "Weapon.h"
 
 SCRIPT(Player)
 
@@ -9,6 +8,7 @@ void Player::Reflect(Visitor& v) {
     v.Int("Initial Health", intialHealth);
     v.Float("Jump Height", jumpHeight);
 	v.ComponentRef("Body", body);
+    v.ComponentRef("Weapon", weapon);
 }
 
 // Once, when the game starts or the object appears.
@@ -19,6 +19,12 @@ void Player::Start(Scene& scene) {
         if (health <= 0) return;                    // already dead
         health -= (int)NumberAt(a, 0);              // Update notices when it reaches 0
         LOG_INFO("Player health: %d", health);
+    });
+    // A weapon hit something that breaks. Only the player listens: with every weapon listening it would count once for each of them
+    Net::On(scene, "damage", this, [&scene](int from, const Json& a) {
+        GameObject* target = ObjectAt(scene, a, 0);
+        if (auto* d = target ? target->Get<Destructible>() : nullptr)
+            d->Damage(scene, NumberAt(a, 1), VectorAt(a, 2));
     });
 }
 
@@ -43,7 +49,6 @@ void Player::Update(Scene& scene, float dt) {
     if (health <= 0 && controller && controller->enabled)       // once: a dead player no longer moves or shoots
     {
         controller->enabled = false;
-        if (auto* shoot = owner->Get<Shoot>()) shoot->enabled = false;
         if (auto* coll = owner->Get<Collider>()) coll->enabled = false;
         if (auto* body = owner->Get<Rigidbody>()) body->kinematic = true;     // stays where it died
         std::string error;
@@ -55,13 +60,23 @@ void Player::Update(Scene& scene, float dt) {
 void Player::OnCollision(Scene& scene, GameObject& other) {
 }
 
+// The weapon takes the place of the one in the right hand.
 void Player::PickUpWeapon(Scene& scene, GameObject& other) {
-	if (auto* shootScript = other.Get<ShootScript>()) {
-		other.parent = weaponParent; // Set the weapon's parent to the player's weapon paren
-		// Add the weapon to the player's inventory or perform any necessary logic
+	if (health <= 0 || !other.Get<Weapon>()) return;
+	for (auto& child : owner->children) {
+		auto* hand = child->Get<BoneAttachment>();
+		if (child->destroyed || !hand || hand->bone != Human::RightHand) continue;
+		GameObject* old = child.get();
+		const Affine4 place = hand->home;
+		if (auto* c = other.Get<Collider>()) c->enabled = false;      // it can't be picked up twice
+		other.SetParent(owner, false);
+		auto* bone = other.Add<BoneAttachment>();
+		bone->bone = Human::RightHand;
+		bone->home = place;
+		bone->started = bone->ready = true;
+		weapon = other;
+		scene.Destroy(*old);
 		LOG_INFO("Picked up weapon: %s", other.name.c_str());
-		// Optionally, you can destroy the weapon object after picking it up
-		weapon = other; // Store the reference to the picked-up weapon
-		scene.Destroy(*shootScript->owner);
+		return;
 	}
 }

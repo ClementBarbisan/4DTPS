@@ -9,6 +9,7 @@ struct Player : Behaviour {
     float jumpHeight = 6.5;
 	Ref<GameObject> weaponParent = nullptr;
     Ref<GameObject> weapon = nullptr;
+    bool turned = false, faced = false;     // turned: the weapon makes the character look where the camera looks. faced: whether it did so before
 
 
     void Reflect(Visitor& v) override;

@@ -41,6 +41,7 @@
       "type": "Collider",
       "enabled": true,
       "Shape": "Convex (from mesh)",
+      "Center": [0, 0, 0, 0],
       "Size": [1, 1, 1, 1],
       "Radius": 0.5,
       "Friction": 0.5,
@@ -113,15 +114,15 @@
     {
       "type": "Player",
       "enabled": true,
-      "Speed": 90,
       "Initial Health": 100,
-      "Health": 100
-    },
-    {
-      "type": "ShootScript",
-      "enabled": true,
-      "Force": 25,
-      "Bullet Prefab": "Bullet"
+      "Jump Height": 6.5,
+      "Body": {
+        "ref": "1"
+      },
+      "Weapon": {
+        "ref": "",
+        "prefab": "Pistol"
+      }
     }
   ],
   "children": [

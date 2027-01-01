@@ -38,7 +38,9 @@ Letters are positions on a QWERTY keyboard. On AZERTY, WASD is ZQSD and Q / E is
 |---|---|---|
 | Move | W A S D | Left stick |
 | Look | Mouse | Right stick |
-| Shoot | Left mouse button | – |
+| Shoot | Left mouse button, hold it for automatic weapons | – |
+| Choose a weapon | 1 to 6 | – |
+| Next / previous weapon | Mouse wheel | D-pad right / left |
 | Jump | Space | A |
 | Run | Shift | Press left stick |
 | Move along W | Q / E | LB / RB |
@@ -46,6 +48,23 @@ Letters are positions on a QWERTY keyboard. On AZERTY, WASD is ZQSD and Q / E is
 | Straighten the view | R | Y |
 
 Change them in **Window > Input**, or in [assets/input.json](assets/input.json).
+
+## Weapons
+
+Every player carries all six. There is no ammunition to run out of.
+
+| Key | Weapon | Damage | Shots per second | Notes |
+|---|---|---|---|---|
+| 1 | Pistol | 10 | 6 | Exact |
+| 2 | Revolver | 30 | 2 | Strong kick |
+| 3 | SMG | 6 | 13 | Automatic, spreads |
+| 4 | Assault Rifle | 12 | 8 | Automatic |
+| 5 | Shotgun | 8 × 8 | 1.2 | Eight pellets, short range, wide holes |
+| 6 | Sniper Rifle | 70 | 0.7 | Exact, longest range |
+
+Players start with 100 health. Things that break take 2.5 times the damage.
+
+Each weapon is a prefab in [assets/prefabs](assets/prefabs) with a `Weapon` component that holds these numbers. To add one, duplicate a weapon prefab, change it, and choose it in one of the six fields of `Arsenal` on the Golem_2 prefab. In a weapon prefab the grip is in the middle, the barrel points along Z and the sights are on the Y side.
 
 ## Multiplayer
 
@@ -63,14 +82,16 @@ The scripts are in [assets/scripts](assets/scripts):
 | Script | What it does |
 |---|---|
 | `Player` | Holds the health, 100 at the start. At 0 it plays the death animation and stops the player; there is no respawn yet. |
-| `Shoot` | Fires a ray from the camera to the crosshair, makes sparks where it hits and takes 10 health from a player. |
-| `ShootAnimation` | Lifts the gun arm towards the target and kicks it back, for your own golem and for the other players. |
+| `Weapon` | On a weapon prefab: its damage, rate of fire, spread, kick and so on. |
+| `Arsenal` | The weapons that a player carries. Switches between them and puts the right one into the hand of every player. |
+| `Shoot` | Fires the weapon in the hand: rays from the camera to the crosshair, sparks where they hit, damage to players and walls. |
+| `ShootAnimation` | Lifts the weapon towards the target and kicks it back, for your own golem and for the other players. Rifles are held with both hands. |
 | `ShootScript` | An alternative weapon that launches `Bullet` prefabs. Used by the Golem_1 and Mannequin prefabs. |
 | `CollideOther` | On `Bullet`: spins it, and takes 10 health from a player it touches. |
 
-Scripts run only on the machine of the player they belong to. To hurt somebody else, a script sends a `hurt` message to that player's machine. Shots are announced to everyone with a `shot` message, so that all machines show the animation.
+Scripts run only on the machine of the player they belong to. To hurt somebody else, a script sends a `hurt` message to that player's machine. Shots are announced to everyone with a `shot` message, so that all machines show the animation, and which weapon each player holds is a shared value.
 
-The gun is the `Gun` object inside the Golem_2 prefab, attached to its right hand. Walking, running, jumping and dying come from the [Mannequin](assets/animations/Mannequin.states4d) animation states.
+The `Pistol` object inside the Golem_2 prefab, attached to its right hand, shows where the grip of every weapon goes: move it to move them all. Walking, running, jumping and dying come from the [Mannequin](assets/animations/Mannequin.states4d) animation states.
 
 ## Building the game
 

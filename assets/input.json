@@ -50,6 +50,46 @@
       "name": "Shoot",
       "axis": false,
       "bindings": ["MouseLeft"]
+    },
+    {
+      "name": "Weapon 1",
+      "axis": false,
+      "bindings": ["1"]
+    },
+    {
+      "name": "Weapon 2",
+      "axis": false,
+      "bindings": ["2"]
+    },
+    {
+      "name": "Weapon 3",
+      "axis": false,
+      "bindings": ["3"]
+    },
+    {
+      "name": "Weapon 4",
+      "axis": false,
+      "bindings": ["4"]
+    },
+    {
+      "name": "Weapon 5",
+      "axis": false,
+      "bindings": ["5"]
+    },
+    {
+      "name": "Weapon 6",
+      "axis": false,
+      "bindings": ["6"]
+    },
+    {
+      "name": "Next Weapon",
+      "axis": false,
+      "bindings": ["WheelDown", "PadRight"]
+    },
+    {
+      "name": "Previous Weapon",
+      "axis": false,
+      "bindings": ["WheelUp", "PadLeft"]
     }
   ]
 }

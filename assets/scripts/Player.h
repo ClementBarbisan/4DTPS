@@ -7,6 +7,8 @@ struct Player : Behaviour {
     int doubleJump;
 	Ref<Rigidbody> body = nullptr;
     float jumpHeight = 6.5;
+	Ref<GameObject> weaponParent = nullptr;
+    Ref<GameObject> weapon = nullptr;
 
 
     void Reflect(Visitor& v) override;
@@ -14,4 +16,5 @@ struct Player : Behaviour {
     void Update(Scene& scene, float dt) override;
     void OnInput(Scene& scene, const InputEvent& e) override;
     void OnCollision(Scene& scene, GameObject& other) override;
+	void PickUpWeapon(Scene& scene, GameObject& other);
 };

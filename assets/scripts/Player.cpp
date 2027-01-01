@@ -54,3 +54,14 @@ void Player::Update(Scene& scene, float dt) {
 // Something touches this object. It needs a Collider.
 void Player::OnCollision(Scene& scene, GameObject& other) {
 }
+
+void Player::PickUpWeapon(Scene& scene, GameObject& other) {
+	if (auto* shootScript = other.Get<ShootScript>()) {
+		other.parent = weaponParent; // Set the weapon's parent to the player's weapon paren
+		// Add the weapon to the player's inventory or perform any necessary logic
+		LOG_INFO("Picked up weapon: %s", other.name.c_str());
+		// Optionally, you can destroy the weapon object after picking it up
+		weapon = other; // Store the reference to the picked-up weapon
+		scene.Destroy(*shootScript->owner);
+	}
+}

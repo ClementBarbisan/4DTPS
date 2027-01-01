@@ -126,22 +126,48 @@
       "Particle": "Sparks"
     },
     {
+      "type": "Arsenal",
+      "enabled": true,
+      "Weapon 1": "Pistol",
+      "Weapon 2": "Revolver",
+      "Weapon 3": "SMG",
+      "Weapon 4": "Assault Rifle",
+      "Weapon 5": "Shotgun",
+      "Weapon 6": "Sniper Rifle"
+    },
+    {
       "type": "ShootAnimation",
       "enabled": true,
       "Raise Time": 0.08,
-      "Hold Time": 0.6,
-      "Kick": 0.3
+      "Hold Time": 0.6
     }
   ],
   "children": [
     {
       "id": 3,
-      "name": "Gun",
+      "prefab": "Pistol",
+      "part": 1,
+      "name": "Pistol",
       "active": true,
       "position": [-0.40824, -0.20726, -0.02987, 0],
       "rotation": [38.727997, 145.7132, 58.2328, 0, 0, 0],
       "scale": [1, 1, 1, 1],
       "components": [
+        {
+          "type": "Weapon",
+          "enabled": true,
+          "Damage": 10,
+          "Building Damage": 2.5,
+          "Shots Per Second": 6,
+          "Automatic": false,
+          "Pellets": 1,
+          "Spread": 0,
+          "Range": 250,
+          "Hole Size": 1.5,
+          "Kick": 0.3,
+          "Two Handed": false,
+          "Front Hand": 0
+        },
         {
           "type": "BoneAttachment",
           "enabled": true,
@@ -152,6 +178,7 @@
       "children": [
         {
           "id": 4,
+          "part": 2,
           "name": "Grip",
           "active": true,
           "position": [0, 0, 0, 0],
@@ -190,10 +217,12 @@
               "Outline": true
             }
           ],
-          "children": []
+          "children": [],
+          "changed": []
         },
         {
           "id": 5,
+          "part": 3,
           "name": "Body",
           "active": true,
           "position": [0, 0.09, 0.06, 0],
@@ -232,10 +261,12 @@
               "Outline": true
             }
           ],
-          "children": []
+          "children": [],
+          "changed": []
         },
         {
           "id": 6,
+          "part": 4,
           "name": "Barrel",
           "active": true,
           "position": [0, 0.095, 0.28, 0],
@@ -274,10 +305,12 @@
               "Outline": true
             }
           ],
-          "children": []
+          "children": [],
+          "changed": []
         },
         {
           "id": 7,
+          "part": 5,
           "name": "Muzzle",
           "active": true,
           "position": [0, 0.095, 0.365, 0],
@@ -316,10 +349,12 @@
               "Outline": true
             }
           ],
-          "children": []
+          "children": [],
+          "changed": []
         },
         {
           "id": 8,
+          "part": 6,
           "name": "Glow",
           "active": true,
           "position": [0, 0.138, 0.08, 0],
@@ -358,9 +393,14 @@
               "Outline": true
             }
           ],
-          "children": []
+          "children": [],
+          "changed": []
         }
-      ]
+      ],
+      "changed": [
+        "+BoneAttachment"
+      ],
+      "without": []
     },
     {
       "id": 2,

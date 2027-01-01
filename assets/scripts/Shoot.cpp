@@ -12,6 +12,11 @@ void Shoot::Reflect(Visitor& v) {
 
 // Once, when the game starts or the object appears.
 void Shoot::Start(Scene& scene) {
+    Net::On(scene, "damage", this, [&scene](int from, const Json& a) {
+        GameObject* target = ObjectAt(scene, a, 0);
+        if (auto* d = target ? target->Get<Destructible>() : nullptr)
+            d->Damage(scene, NumberAt(a, 1), VectorAt(a, 2));
+        });
 }
 
 // Every frame. dt: the seconds since the last one.
@@ -36,6 +41,10 @@ void Shoot::OnInput(Scene& scene, const InputEvent& e) {
                 Net::Send(scene, "hurt", Arguments(10, hit.point, hit.normal), who);
                 LOG_INFO("Hurt player %d", who);
             }
+            if (hit.object->Get<Destructible>())
+                Net::Send(scene, "damage", Arguments(*hit.object, 25, hit.point));
+            if (auto* wall = hit.object->Get<Carvable>())
+                wall->Carve(scene, hit.point, mainCamera->Forward(), 1.5f);
         }
         LOG_INFO("Pressed on %s", e.device.c_str());
     }

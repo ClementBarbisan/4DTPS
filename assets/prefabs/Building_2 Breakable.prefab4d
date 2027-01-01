@@ -1,0 +1,63 @@
+{
+  "id": 1,
+  "name": "Building_2 Breakable",
+  "active": true,
+  "position": [0, 0, 0, 0],
+  "rotation": [0, 0, 0, 0, 0, 0],
+  "scale": [1, 1, 1, 1],
+  "components": [
+    {
+      "type": "MeshRenderer",
+      "enabled": true,
+      "Mesh": "Building_2",
+      "Material": "",
+      "Color": [1, 1, 1, 1],
+      "Texture": "Building_2/40123c61-colours_1.png",
+      "Normal Map": "",
+      "Normal Strength": 1,
+      "Mapping": "Fit Object",
+      "Texture Size": 1,
+      "Texture Offset": [0, 0, 0, 0],
+      "Pixelated": false,
+      "Pattern": "None",
+      "Pattern Color": [0.45, 0.45, 0.5, 1],
+      "Pattern Size": 0.5,
+      "Roughness": 0.85,
+      "Specular": 0.4,
+      "Emissive": [0, 0, 0, 1],
+      "Emission": 0,
+      "Shader": "",
+      "Properties": [],
+      "Blend": "Opaque",
+      "Opacity": 1,
+      "Depth": "Normal",
+      "Stencil": "Off",
+      "Stencil Value": 1,
+      "Render Order": 0,
+      "Cast Shadow": true,
+      "Outline": true
+    },
+    {
+      "type": "Collider",
+      "enabled": true,
+      "Shape": "Convex (from mesh)",
+      "Size": [1, 1, 1, 1],
+      "Radius": 0.5,
+      "Friction": 0.5,
+      "Bounciness": 0.1,
+      "Is Trigger": false,
+      "Layer": "",
+      "Passes Through": ""
+    },
+    {
+      "type": "Destructible",
+      "enabled": true,
+      "Pieces": "Building_2 Pieces",
+      "Health": 100,
+      "Break Speed": 5,
+      "Force": 4,
+      "Piece Seconds": 0
+    }
+  ],
+  "children": []
+}

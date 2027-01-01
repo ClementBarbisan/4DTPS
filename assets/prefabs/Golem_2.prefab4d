@@ -113,15 +113,17 @@
     {
       "type": "Player",
       "enabled": true,
-      "Speed": 90,
       "Initial Health": 100,
-      "Health": 0,
-      "Particle": "Sparks"
+      "Jump Height": 6.5,
+      "Body": {
+        "ref": "1"
+      }
     },
     {
       "type": "Shoot",
       "enabled": true,
-      "Speed": 90
+      "Speed": 90,
+      "Particle": "Sparks"
     },
     {
       "type": "ShootAnimation",
@@ -136,9 +138,9 @@
       "id": 3,
       "name": "Gun",
       "active": true,
-      "position": [-0.40824, -0.20726, -0.02987, 0.0],
-      "rotation": [38.728, 145.7132, 58.2328, 0, 0, 0],
-      "scale": [1.0, 1.0, 1.0, 1.0],
+      "position": [-0.40824, -0.20726, -0.02987, 0],
+      "rotation": [38.727997, 145.7132, 58.2328, 0, 0, 0],
+      "scale": [1, 1, 1, 1],
       "components": [
         {
           "type": "BoneAttachment",
@@ -152,7 +154,7 @@
           "id": 4,
           "name": "Grip",
           "active": true,
-          "position": [0.0, 0.0, 0.0, 0.0],
+          "position": [0, 0, 0, 0],
           "rotation": [0, 0, 0, 0, 0, 0],
           "scale": [0.045, 0.13, 0.06, 0.3],
           "components": [
@@ -194,7 +196,7 @@
           "id": 5,
           "name": "Body",
           "active": true,
-          "position": [0.0, 0.09, 0.06, 0.0],
+          "position": [0, 0.09, 0.06, 0],
           "rotation": [0, 0, 0, 0, 0, 0],
           "scale": [0.075, 0.085, 0.3, 0.4],
           "components": [
@@ -236,7 +238,7 @@
           "id": 6,
           "name": "Barrel",
           "active": true,
-          "position": [0.0, 0.095, 0.28, 0.0],
+          "position": [0, 0.095, 0.28, 0],
           "rotation": [0, 0, 0, 0, 0, 0],
           "scale": [0.045, 0.045, 0.16, 0.3],
           "components": [
@@ -278,7 +280,7 @@
           "id": 7,
           "name": "Muzzle",
           "active": true,
-          "position": [0.0, 0.095, 0.365, 0.0],
+          "position": [0, 0.095, 0.365, 0],
           "rotation": [0, 0, 0, 0, 0, 0],
           "scale": [0.06, 0.06, 0.03, 0.35],
           "components": [
@@ -320,7 +322,7 @@
           "id": 8,
           "name": "Glow",
           "active": true,
-          "position": [0.0, 0.138, 0.08, 0.0],
+          "position": [0, 0.138, 0.08, 0],
           "rotation": [0, 0, 0, 0, 0, 0],
           "scale": [0.025, 0.014, 0.18, 0.3],
           "components": [

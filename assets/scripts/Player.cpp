@@ -6,9 +6,9 @@ SCRIPT(Player)
 
 // The values that the Inspector shows and scenes keep.
 void Player::Reflect(Visitor& v) {
-    v.Float("Speed", speed);
     v.Int("Initial Health", intialHealth);
-    v.Int("Health", health);
+    v.Float("Jump Height", jumpHeight);
+	v.ComponentRef("Body", body);
 }
 
 // Once, when the game starts or the object appears.
@@ -22,6 +22,20 @@ void Player::Start(Scene& scene) {
     });
 }
 
+void Player::OnInput(Scene& scene, const InputEvent& e) {
+    if (e.action != "Jump") return;
+    if (e.phase == InputEvent::Start) {
+        if (body->grounded && doubleJump > 0) {
+            body->velocity.y = 0;
+            doubleJump--;
+        }
+        else if (body->grounded == false && doubleJump == 0) {
+            body->velocity.y = jumpHeight;
+            doubleJump = 1;  // Reset double jump when landing
+        }
+        LOG_INFO("Pressed on %s", e.device.c_str());
+    }
+}
 // Every frame. dt: the seconds since the last one.
 
 void Player::Update(Scene& scene, float dt) {

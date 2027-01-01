@@ -42,7 +42,10 @@
         {
           "type": "StartSpot",
           "enabled": true,
-          "Player": "Golem_2"
+          "Player": "Golem_2",
+          "Seen by Others": "Where It Is",
+          "From W": -1,
+          "To W": 1
         }
       ],
       "children": []
@@ -68,7 +71,7 @@
           "Texture Size": 1,
           "Texture Offset": [0, 0, 0, 0],
           "Pixelated": false,
-          "Pattern": "None",
+          "Pattern": "Grid",
           "Pattern Color": [0.45, 0.45, 0.5, 1],
           "Pattern Size": 0.5,
           "Roughness": 0.5,
@@ -160,7 +163,7 @@
       "name": "Monolith_1-textured",
       "active": true,
       "position": [-40, 4.4022355, -14, -1.3142858],
-      "rotation": [-2.1596668, -11.113392, -0.8277964, 0, 0, 0],
+      "rotation": [-2.1596503, -11.113392, -0.8277964, 0, 0, 0],
       "scale": [10, 10, 10, 10],
       "components": [
         {
@@ -367,6 +370,22 @@
           "Is Trigger": false,
           "Layer": "",
           "Passes Through": ""
+        },
+        {
+          "type": "Carvable",
+          "enabled": true,
+          "Hole Size": 1,
+          "Break Speed": 8,
+          "Debris": 2,
+          "Force": 3,
+          "Debris Seconds": 2,
+          "Inside": [0.45, 0.42, 0.4, 1],
+          "Most Holes": 64
+        },
+        {
+          "type": "NetworkObject",
+          "enabled": true,
+          "Moved By": "Whoever Touches It"
         }
       ],
       "children": []
@@ -436,10 +455,345 @@
         {
           "type": "StartSpot",
           "enabled": true,
-          "Player": "Golem_2"
+          "Player": "Golem_2",
+          "Seen by Others": "Where It Is",
+          "From W": -1,
+          "To W": 1
         }
       ],
       "children": []
+    },
+    {
+      "id": 221,
+      "prefab": "Building_2 Breakable",
+      "part": 1,
+      "name": "Building_2 Breakable",
+      "active": true,
+      "position": [0.13024974, 3.704189, -6.9013376, 0],
+      "rotation": [0, 0, 0, 0, 0, 0],
+      "scale": [10, 10, 10, 10],
+      "components": [
+        {
+          "type": "MeshRenderer",
+          "enabled": true,
+          "Mesh": "Building_2",
+          "Material": "",
+          "Color": [1, 1, 1, 1],
+          "Texture": "Building_2/40123c61-colours_1.png",
+          "Normal Map": "",
+          "Normal Strength": 1,
+          "Mapping": "Fit Object",
+          "Texture Size": 1,
+          "Texture Offset": [0, 0, 0, 0],
+          "Pixelated": false,
+          "Pattern": "None",
+          "Pattern Color": [0.45, 0.45, 0.5, 1],
+          "Pattern Size": 0.5,
+          "Roughness": 0.85,
+          "Specular": 0.4,
+          "Emissive": [0, 0, 0, 1],
+          "Emission": 0,
+          "Shader": "",
+          "Properties": [],
+          "Blend": "Opaque",
+          "Opacity": 1,
+          "Depth": "Normal",
+          "Stencil": "Off",
+          "Stencil Value": 1,
+          "Render Order": 0,
+          "Cast Shadow": true,
+          "Outline": true
+        },
+        {
+          "type": "Collider",
+          "enabled": true,
+          "Shape": "Convex (from mesh)",
+          "Size": [1, 1, 1, 1],
+          "Radius": 0.5,
+          "Friction": 0.5,
+          "Bounciness": 0.1,
+          "Is Trigger": false,
+          "Layer": "",
+          "Passes Through": ""
+        },
+        {
+          "type": "Destructible",
+          "enabled": true,
+          "Pieces": "Building_2 Pieces",
+          "Health": 100,
+          "Break Speed": 30,
+          "Force": 4,
+          "Piece Seconds": 0
+        },
+        {
+          "type": "Carvable",
+          "enabled": true,
+          "Hole Size": 1,
+          "Break Speed": 8,
+          "Debris": 1,
+          "Force": 3,
+          "Debris Seconds": 2,
+          "Inside": [0.45, 0.42, 0.4, 1],
+          "Most Holes": 64
+        },
+        {
+          "type": "NetworkObject",
+          "enabled": true,
+          "Moved By": "Whoever Touches It"
+        }
+      ],
+      "children": [],
+      "changed": ["scale", "Destructible/Break Speed", "+Carvable", "+NetworkObject"],
+      "without": []
+    },
+    {
+      "id": 222,
+      "prefab": "Building_2 Breakable",
+      "part": 1,
+      "name": "Building_2 Breakable",
+      "active": true,
+      "position": [-10.731325, 3.704189, -4.6719103, 0],
+      "rotation": [0, 0, 0, 0, 0, 0],
+      "scale": [10, 10, 10, 10],
+      "components": [
+        {
+          "type": "MeshRenderer",
+          "enabled": true,
+          "Mesh": "Building_2",
+          "Material": "",
+          "Color": [1, 1, 1, 1],
+          "Texture": "Building_2/40123c61-colours_1.png",
+          "Normal Map": "",
+          "Normal Strength": 1,
+          "Mapping": "Fit Object",
+          "Texture Size": 1,
+          "Texture Offset": [0, 0, 0, 0],
+          "Pixelated": false,
+          "Pattern": "None",
+          "Pattern Color": [0.45, 0.45, 0.5, 1],
+          "Pattern Size": 0.5,
+          "Roughness": 0.85,
+          "Specular": 0.4,
+          "Emissive": [0, 0, 0, 1],
+          "Emission": 0,
+          "Shader": "",
+          "Properties": [],
+          "Blend": "Opaque",
+          "Opacity": 1,
+          "Depth": "Normal",
+          "Stencil": "Off",
+          "Stencil Value": 1,
+          "Render Order": 0,
+          "Cast Shadow": true,
+          "Outline": true
+        },
+        {
+          "type": "Collider",
+          "enabled": true,
+          "Shape": "Convex (from mesh)",
+          "Size": [1, 1, 1, 1],
+          "Radius": 0.5,
+          "Friction": 0.5,
+          "Bounciness": 0.1,
+          "Is Trigger": false,
+          "Layer": "",
+          "Passes Through": ""
+        },
+        {
+          "type": "Destructible",
+          "enabled": true,
+          "Pieces": "Building_2 Pieces",
+          "Health": 100,
+          "Break Speed": 30,
+          "Force": 4,
+          "Piece Seconds": 0
+        },
+        {
+          "type": "Carvable",
+          "enabled": true,
+          "Hole Size": 1,
+          "Break Speed": 8,
+          "Debris": 1,
+          "Force": 3,
+          "Debris Seconds": 2,
+          "Inside": [0.45, 0.42, 0.4, 1],
+          "Most Holes": 64
+        },
+        {
+          "type": "NetworkObject",
+          "enabled": true,
+          "Moved By": "Whoever Touches It"
+        }
+      ],
+      "children": [],
+      "changed": ["scale", "Destructible/Break Speed", "+Carvable", "+NetworkObject"],
+      "without": []
+    },
+    {
+      "id": 223,
+      "prefab": "Building_2 Breakable",
+      "part": 1,
+      "name": "Building_2 Breakable",
+      "active": true,
+      "position": [-8.520146, 3.704189, -18.832756, 0],
+      "rotation": [0, 0, 0, 0, 0, 0],
+      "scale": [10, 10, 10, 10],
+      "components": [
+        {
+          "type": "MeshRenderer",
+          "enabled": true,
+          "Mesh": "Building_2",
+          "Material": "",
+          "Color": [1, 1, 1, 1],
+          "Texture": "Building_2/40123c61-colours_1.png",
+          "Normal Map": "",
+          "Normal Strength": 1,
+          "Mapping": "Fit Object",
+          "Texture Size": 1,
+          "Texture Offset": [0, 0, 0, 0],
+          "Pixelated": false,
+          "Pattern": "None",
+          "Pattern Color": [0.45, 0.45, 0.5, 1],
+          "Pattern Size": 0.5,
+          "Roughness": 0.85,
+          "Specular": 0.4,
+          "Emissive": [0, 0, 0, 1],
+          "Emission": 0,
+          "Shader": "",
+          "Properties": [],
+          "Blend": "Opaque",
+          "Opacity": 1,
+          "Depth": "Normal",
+          "Stencil": "Off",
+          "Stencil Value": 1,
+          "Render Order": 0,
+          "Cast Shadow": true,
+          "Outline": true
+        },
+        {
+          "type": "Collider",
+          "enabled": true,
+          "Shape": "Convex (from mesh)",
+          "Size": [1, 1, 1, 1],
+          "Radius": 0.5,
+          "Friction": 0.5,
+          "Bounciness": 0.1,
+          "Is Trigger": false,
+          "Layer": "",
+          "Passes Through": ""
+        },
+        {
+          "type": "Destructible",
+          "enabled": true,
+          "Pieces": "Building_2 Pieces",
+          "Health": 100,
+          "Break Speed": 30,
+          "Force": 4,
+          "Piece Seconds": 0
+        },
+        {
+          "type": "Carvable",
+          "enabled": true,
+          "Hole Size": 1,
+          "Break Speed": 8,
+          "Debris": 1,
+          "Force": 3,
+          "Debris Seconds": 2,
+          "Inside": [0.45, 0.42, 0.4, 1],
+          "Most Holes": 64
+        },
+        {
+          "type": "NetworkObject",
+          "enabled": true,
+          "Moved By": "Whoever Touches It"
+        }
+      ],
+      "children": [],
+      "changed": ["scale", "Destructible/Break Speed", "+Carvable", "+NetworkObject"],
+      "without": []
+    },
+    {
+      "id": 224,
+      "prefab": "Building_2 Breakable",
+      "part": 1,
+      "name": "Building_2 Breakable",
+      "active": true,
+      "position": [0.36680317, 3.704189, -18.832756, 0],
+      "rotation": [0, 0, 0, 0, 0, 0],
+      "scale": [10, 10, 10, 10],
+      "components": [
+        {
+          "type": "MeshRenderer",
+          "enabled": true,
+          "Mesh": "Building_2",
+          "Material": "",
+          "Color": [1, 1, 1, 1],
+          "Texture": "Building_2/40123c61-colours_1.png",
+          "Normal Map": "",
+          "Normal Strength": 1,
+          "Mapping": "Fit Object",
+          "Texture Size": 1,
+          "Texture Offset": [0, 0, 0, 0],
+          "Pixelated": false,
+          "Pattern": "None",
+          "Pattern Color": [0.45, 0.45, 0.5, 1],
+          "Pattern Size": 0.5,
+          "Roughness": 0.85,
+          "Specular": 0.4,
+          "Emissive": [0, 0, 0, 1],
+          "Emission": 0,
+          "Shader": "",
+          "Properties": [],
+          "Blend": "Opaque",
+          "Opacity": 1,
+          "Depth": "Normal",
+          "Stencil": "Off",
+          "Stencil Value": 1,
+          "Render Order": 0,
+          "Cast Shadow": true,
+          "Outline": true
+        },
+        {
+          "type": "Collider",
+          "enabled": true,
+          "Shape": "Convex (from mesh)",
+          "Size": [1, 1, 1, 1],
+          "Radius": 0.5,
+          "Friction": 0.5,
+          "Bounciness": 0.1,
+          "Is Trigger": false,
+          "Layer": "",
+          "Passes Through": ""
+        },
+        {
+          "type": "Destructible",
+          "enabled": true,
+          "Pieces": "Building_2 Pieces",
+          "Health": 100,
+          "Break Speed": 30,
+          "Force": 4,
+          "Piece Seconds": 0
+        },
+        {
+          "type": "Carvable",
+          "enabled": true,
+          "Hole Size": 1,
+          "Break Speed": 8,
+          "Debris": 1,
+          "Force": 3,
+          "Debris Seconds": 2,
+          "Inside": [0.45, 0.42, 0.4, 1],
+          "Most Holes": 64
+        },
+        {
+          "type": "NetworkObject",
+          "enabled": true,
+          "Moved By": "Whoever Touches It"
+        }
+      ],
+      "children": [],
+      "changed": ["scale", "Destructible/Break Speed", "+Carvable", "+NetworkObject"],
+      "without": []
     }
   ]
 }

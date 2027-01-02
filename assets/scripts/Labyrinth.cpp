@@ -20,10 +20,8 @@ void Labyrinth::Reflect(Visitor& v) {
     v.Bool("Place Players", placePlayers);
     static const char* wallNames[kWalls] = { "Wall 1", "Wall 2", "Wall 3" };
     static const char* propNames[kProps] = { "Prop 1", "Prop 2", "Prop 3", "Prop 4", "Prop 5", "Prop 6" };
-    static const char* landmarkNames[kLandmarks] = { "Landmark 1", "Landmark 2", "Landmark 3" };
     for (int i = 0; i < kWalls; i++) v.MeshRef(wallNames[i], walls[i]);
     for (int i = 0; i < kProps; i++) v.MeshRef(propNames[i], props[i]);
-    for (int i = 0; i < kLandmarks; i++) v.MeshRef(landmarkNames[i], landmarks[i]);
     v.MeshRef("Goal", goal);
     static const char* buildingNames[kBuildings] = { "Carvable 1", "Carvable 2", "Carvable 3" };
     v.Int("Carvable Buildings", buildingCount, 0, 30);

@@ -1,0 +1,355 @@
+{
+  "format": "4DSpace scene",
+  "version": 1,
+  "name": "Labyrinth",
+  "environment": {
+    "Sky Top": [
+      0.16,
+      0.3,
+      0.62,
+      1
+    ],
+    "Sky Horizon": [
+      0.74,
+      0.8,
+      0.9,
+      1
+    ],
+    "Ground": [
+      0.28,
+      0.27,
+      0.3,
+      1
+    ],
+    "Ambient": 0.55,
+    "Fog Density": 0.025,
+    "Gravity": [
+      0,
+      -9.81,
+      0,
+      0
+    ],
+    "Passthrough": false
+  },
+  "objects": [
+    {
+      "id": 1,
+      "name": "Sun",
+      "active": true,
+      "position": [
+        0,
+        10,
+        0,
+        0
+      ],
+      "rotation": [
+        -37.0045,
+        -22.76048,
+        -33.82585,
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "components": [
+        {
+          "type": "Light",
+          "enabled": true,
+          "Type": "Directional",
+          "Color": [
+            1,
+            0.96,
+            0.88,
+            1
+          ],
+          "Intensity": 2.2,
+          "Range": 8
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": 4,
+      "name": "Terrain",
+      "active": true,
+      "position": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        200,
+        0.01,
+        200,
+        200
+      ],
+      "components": [
+        {
+          "type": "MeshRenderer",
+          "enabled": true,
+          "Mesh": "Terrain",
+          "Material": "",
+          "Color": [
+            0.8,
+            0.8,
+            0.82,
+            1
+          ],
+          "Texture": "",
+          "Normal Map": "",
+          "Normal Strength": 1,
+          "Mapping": "Fit Object",
+          "Texture Size": 1,
+          "Texture Offset": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "Pixelated": false,
+          "Pattern": "Grid",
+          "Pattern Color": [
+            0.45,
+            0.45,
+            0.5,
+            1
+          ],
+          "Pattern Size": 0.5,
+          "Roughness": 0.5,
+          "Specular": 0.4,
+          "Emissive": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "Emission": 0,
+          "Shader": "",
+          "Properties": [],
+          "Blend": "Opaque",
+          "Opacity": 1,
+          "Depth": "Normal",
+          "Stencil": "Off",
+          "Stencil Value": 1,
+          "Render Order": 0,
+          "Cast Shadow": true,
+          "Outline": true
+        },
+        {
+          "type": "Collider",
+          "enabled": true,
+          "Shape": "Terrain",
+          "Center": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "Size": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "Radius": 0.5,
+          "Friction": 0.5,
+          "Bounciness": 0.1,
+          "Is Trigger": false,
+          "Layer": "",
+          "Passes Through": ""
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": 10,
+      "name": "Start Spot",
+      "active": true,
+      "position": [
+        -17.5,
+        0,
+        -17.5,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "components": [
+        {
+          "type": "StartSpot",
+          "enabled": true,
+          "Player": "Golem_2",
+          "Seen by Others": "Where It Is",
+          "From W": -1,
+          "To W": 1
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": 11,
+      "name": "Start Spot",
+      "active": true,
+      "position": [
+        17.5,
+        0,
+        17.5,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "components": [
+        {
+          "type": "StartSpot",
+          "enabled": true,
+          "Player": "Golem_2",
+          "Seen by Others": "Where It Is",
+          "From W": -1,
+          "To W": 1
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": 12,
+      "name": "Start Spot",
+      "active": true,
+      "position": [
+        17.5,
+        0,
+        -17.5,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "components": [
+        {
+          "type": "StartSpot",
+          "enabled": true,
+          "Player": "Golem_2",
+          "Seen by Others": "Where It Is",
+          "From W": -1,
+          "To W": 1
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": 13,
+      "name": "Start Spot",
+      "active": true,
+      "position": [
+        -17.5,
+        0,
+        17.5,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "components": [
+        {
+          "type": "StartSpot",
+          "enabled": true,
+          "Player": "Golem_2",
+          "Seen by Others": "Where It Is",
+          "From W": -1,
+          "To W": 1
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": 20,
+      "name": "Labyrinth",
+      "active": true,
+      "position": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "components": [
+        {
+          "type": "Labyrinth",
+          "enabled": true
+        }
+      ],
+      "children": []
+    }
+  ]
+}

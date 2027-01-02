@@ -1,2626 +1,1614 @@
 {
- "format": "4DSpace scene",
- "version": 1,
- "name": "TPSMulti",
- "environment": {
-  "Sky Top": [
-   0.16,
-   0.3,
-   0.62,
-   1
+  "format": "4DSpace scene",
+  "version": 1,
+  "name": "TPSMulti",
+  "environment": {
+    "Sky Top": [0.16, 0.3, 0.62, 1],
+    "Sky Horizon": [0.74, 0.8, 0.9, 1],
+    "Ground": [0.28, 0.27, 0.3, 1],
+    "Ambient": 0.55,
+    "Fog Density": 0.025,
+    "Gravity": [0, -9.81, 0, 0],
+    "Passthrough": false
+  },
+  "objects": [
+    {
+      "id": 1,
+      "name": "Sun",
+      "active": true,
+      "position": [0, 10, 0, 0],
+      "rotation": [-37.0045, -22.76048, -33.82585, 0, 0, 0],
+      "scale": [1, 1, 1, 1],
+      "components": [
+        {
+          "type": "Light",
+          "enabled": true,
+          "Type": "Directional",
+          "Color": [1, 0.96, 0.88, 1],
+          "Intensity": 2.2,
+          "Range": 8
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": 3,
+      "name": "Start Spot",
+      "active": true,
+      "position": [-18, 0, -4, 0],
+      "rotation": [0, 0, 0, 0, 0, 0],
+      "scale": [1, 1, 1, 1],
+      "components": [
+        {
+          "type": "StartSpot",
+          "enabled": true,
+          "Player": "Golem_2",
+          "Seen by Others": "Where It Is",
+          "From W": -1,
+          "To W": 1
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": 4,
+      "name": "Terrain",
+      "active": true,
+      "position": [-18, 0, -4, 0],
+      "rotation": [0, 0, 0, 0, 0, 0],
+      "scale": [200, 0.01, 200, 200],
+      "components": [
+        {
+          "type": "MeshRenderer",
+          "enabled": true,
+          "Mesh": "Terrain",
+          "Material": "",
+          "Color": [0.8, 0.8, 0.82, 1],
+          "Texture": "",
+          "Normal Map": "",
+          "Normal Strength": 1,
+          "Mapping": "Fit Object",
+          "Texture Size": 1,
+          "Texture Offset": [0, 0, 0, 0],
+          "Pixelated": false,
+          "Pattern": "Grid",
+          "Pattern Color": [0.45, 0.45, 0.5, 1],
+          "Pattern Size": 0.5,
+          "Roughness": 0.5,
+          "Specular": 0.4,
+          "Emissive": [0, 0, 0, 1],
+          "Emission": 0,
+          "Shader": "",
+          "Properties": [],
+          "Blend": "Opaque",
+          "Opacity": 1,
+          "Depth": "Normal",
+          "Stencil": "Off",
+          "Stencil Value": 1,
+          "Render Order": 0,
+          "Cast Shadow": true,
+          "Outline": true
+        },
+        {
+          "type": "Collider",
+          "enabled": true,
+          "Shape": "Terrain",
+          "Center": [0, 0, 0, 0],
+          "Size": [1, 1, 1, 1],
+          "Radius": 0.5,
+          "Friction": 0.5,
+          "Bounciness": 0.1,
+          "Is Trigger": false,
+          "Layer": "",
+          "Passes Through": ""
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": 210,
+      "name": "Building_1",
+      "active": true,
+      "position": [-35.5, 4.8454256, 3.5, 2.8380952],
+      "rotation": [0, 0, 0, 0, 0, 0],
+      "scale": [10, 10, 10, 10],
+      "components": [
+        {
+          "type": "MeshRenderer",
+          "enabled": true,
+          "Mesh": "Building_1",
+          "Material": "",
+          "Color": [1, 1, 1, 1],
+          "Texture": "Building_1/c276f7ee-colours_1.png",
+          "Normal Map": "",
+          "Normal Strength": 1,
+          "Mapping": "Fit Object",
+          "Texture Size": 1,
+          "Texture Offset": [0, 0, 0, 0],
+          "Pixelated": false,
+          "Pattern": "None",
+          "Pattern Color": [0.45, 0.45, 0.5, 1],
+          "Pattern Size": 0.5,
+          "Roughness": 0.85,
+          "Specular": 0.4,
+          "Emissive": [0, 0, 0, 1],
+          "Emission": 0,
+          "Shader": "",
+          "Properties": [],
+          "Blend": "Opaque",
+          "Opacity": 1,
+          "Depth": "Normal",
+          "Stencil": "Off",
+          "Stencil Value": 1,
+          "Render Order": 0,
+          "Cast Shadow": true,
+          "Outline": true
+        },
+        {
+          "type": "Collider",
+          "enabled": true,
+          "Shape": "Convex (from mesh)",
+          "Center": [0, 0, 0, 0],
+          "Size": [1, 1, 1, 1],
+          "Radius": 0.5,
+          "Friction": 0.5,
+          "Bounciness": 0.1,
+          "Is Trigger": false,
+          "Layer": "",
+          "Passes Through": ""
+        },
+        {
+          "type": "Carvable",
+          "enabled": true,
+          "Hole Size": 1,
+          "W Depth": 0,
+          "Break Speed": 8,
+          "Debris": 4,
+          "Force": 3,
+          "Debris Seconds": 8,
+          "Can Fall": true,
+          "Needs To Stand": 0.2,
+          "Fallen Seconds": 20,
+          "Inside": [0.45, 0.42, 0.4, 1],
+          "Most Holes": 64
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": 211,
+      "name": "Monolith_1-textured",
+      "active": true,
+      "position": [-40, 4.4022355, -14, -1.3142858],
+      "rotation": [-2.1596208, -11.113392, -0.8277964, 0, 0, 0],
+      "scale": [10, 10, 10, 10],
+      "components": [
+        {
+          "type": "MeshRenderer",
+          "enabled": true,
+          "Mesh": "Monolith_1-textured",
+          "Material": "",
+          "Color": [1, 1, 1, 1],
+          "Texture": "Monolith_1-textured/a1898c17-colours_1.png",
+          "Normal Map": "",
+          "Normal Strength": 1,
+          "Mapping": "Fit Object",
+          "Texture Size": 1,
+          "Texture Offset": [0, 0, 0, 0],
+          "Pixelated": false,
+          "Pattern": "None",
+          "Pattern Color": [0.45, 0.45, 0.5, 1],
+          "Pattern Size": 0.5,
+          "Roughness": 0.85,
+          "Specular": 0.4,
+          "Emissive": [0, 0, 0, 1],
+          "Emission": 0,
+          "Shader": "",
+          "Properties": [],
+          "Blend": "Opaque",
+          "Opacity": 1,
+          "Depth": "Normal",
+          "Stencil": "Off",
+          "Stencil Value": 1,
+          "Render Order": 0,
+          "Cast Shadow": true,
+          "Outline": true
+        },
+        {
+          "type": "Collider",
+          "enabled": true,
+          "Shape": "Convex (from mesh)",
+          "Center": [0, 0, 0, 0],
+          "Size": [1, 1, 1, 1],
+          "Radius": 0.5,
+          "Friction": 0.5,
+          "Bounciness": 0.1,
+          "Is Trigger": false,
+          "Layer": "",
+          "Passes Through": ""
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": 212,
+      "name": "Scrap_3-textured",
+      "active": true,
+      "position": [-35.135838, 1.5368786, -0.16871382, -3.6108913],
+      "rotation": [0, 0, 40.476772, 0, 0, 0],
+      "scale": [4.46, 4.46, 4.46, 4.46],
+      "components": [
+        {
+          "type": "MeshRenderer",
+          "enabled": true,
+          "Mesh": "Scrap_3-textured",
+          "Material": "",
+          "Color": [1, 1, 1, 1],
+          "Texture": "Scrap_3-textured/2f678852-colours_1.png",
+          "Normal Map": "",
+          "Normal Strength": 1,
+          "Mapping": "Fit Object",
+          "Texture Size": 1,
+          "Texture Offset": [0, 0, 0, 0],
+          "Pixelated": false,
+          "Pattern": "None",
+          "Pattern Color": [0.45, 0.45, 0.5, 1],
+          "Pattern Size": 0.5,
+          "Roughness": 0.85,
+          "Specular": 0.4,
+          "Emissive": [0, 0, 0, 1],
+          "Emission": 0,
+          "Shader": "",
+          "Properties": [],
+          "Blend": "Opaque",
+          "Opacity": 1,
+          "Depth": "Normal",
+          "Stencil": "Off",
+          "Stencil Value": 1,
+          "Render Order": 0,
+          "Cast Shadow": true,
+          "Outline": true
+        },
+        {
+          "type": "Collider",
+          "enabled": true,
+          "Shape": "Convex (from mesh)",
+          "Center": [0, 0, 0, 0],
+          "Size": [1, 1, 1, 1],
+          "Radius": 0.5,
+          "Friction": 0.5,
+          "Bounciness": 0.1,
+          "Is Trigger": false,
+          "Layer": "",
+          "Passes Through": ""
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": 213,
+      "name": "Rumble_2",
+      "active": true,
+      "position": [-24.628813, 0.21218038, 6.18972, -0.5],
+      "rotation": [0, 0, 0, 0, 0, 0],
+      "scale": [1, 1, 1, 1],
+      "components": [
+        {
+          "type": "MeshRenderer",
+          "enabled": true,
+          "Mesh": "Rumble_2",
+          "Material": "",
+          "Color": [1, 1, 1, 1],
+          "Texture": "Rumble_2/141acda5-colours_1.png",
+          "Normal Map": "",
+          "Normal Strength": 1,
+          "Mapping": "Fit Object",
+          "Texture Size": 1,
+          "Texture Offset": [0, 0, 0, 0],
+          "Pixelated": false,
+          "Pattern": "None",
+          "Pattern Color": [0.45, 0.45, 0.5, 1],
+          "Pattern Size": 0.5,
+          "Roughness": 0.85,
+          "Specular": 0.4,
+          "Emissive": [0, 0, 0, 1],
+          "Emission": 0,
+          "Shader": "",
+          "Properties": [],
+          "Blend": "Opaque",
+          "Opacity": 1,
+          "Depth": "Normal",
+          "Stencil": "Off",
+          "Stencil Value": 1,
+          "Render Order": 0,
+          "Cast Shadow": true,
+          "Outline": true
+        },
+        {
+          "type": "Collider",
+          "enabled": true,
+          "Shape": "Convex (from mesh)",
+          "Center": [0, 0, 0, 0],
+          "Size": [1, 1, 1, 1],
+          "Radius": 0.5,
+          "Friction": 0.5,
+          "Bounciness": 0.1,
+          "Is Trigger": false,
+          "Layer": "",
+          "Passes Through": ""
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": 214,
+      "name": "Building_3",
+      "active": true,
+      "position": [12.452274, 4.862785, -13.203022, -0.6857143],
+      "rotation": [0, 0, 0, 0, 0, 0],
+      "scale": [10, 10, 10, 10],
+      "components": [
+        {
+          "type": "MeshRenderer",
+          "enabled": true,
+          "Mesh": "Building_3",
+          "Material": "",
+          "Color": [1, 1, 1, 1],
+          "Texture": "Building_1 2/c276f7ee-colours_1.png",
+          "Normal Map": "",
+          "Normal Strength": 1,
+          "Mapping": "Fit Object",
+          "Texture Size": 1,
+          "Texture Offset": [0, 0, 0, 0],
+          "Pixelated": false,
+          "Pattern": "None",
+          "Pattern Color": [0.45, 0.45, 0.5, 1],
+          "Pattern Size": 0.5,
+          "Roughness": 0.85,
+          "Specular": 0.4,
+          "Emissive": [0, 0, 0, 1],
+          "Emission": 0,
+          "Shader": "",
+          "Properties": [],
+          "Blend": "Opaque",
+          "Opacity": 1,
+          "Depth": "Normal",
+          "Stencil": "Off",
+          "Stencil Value": 1,
+          "Render Order": 0,
+          "Cast Shadow": true,
+          "Outline": true
+        },
+        {
+          "type": "Collider",
+          "enabled": true,
+          "Shape": "Convex (from mesh)",
+          "Center": [0, 0, 0, 0],
+          "Size": [1, 1, 1, 1],
+          "Radius": 0.5,
+          "Friction": 0.5,
+          "Bounciness": 0.1,
+          "Is Trigger": false,
+          "Layer": "",
+          "Passes Through": ""
+        },
+        {
+          "type": "Carvable",
+          "enabled": true,
+          "Hole Size": 1,
+          "W Depth": 0,
+          "Break Speed": 8,
+          "Debris": 2,
+          "Force": 3,
+          "Debris Seconds": 2,
+          "Can Fall": true,
+          "Needs To Stand": 0.2,
+          "Fallen Seconds": 20,
+          "Inside": [0.45, 0.42, 0.4, 1],
+          "Most Holes": 64
+        },
+        {
+          "type": "NetworkObject",
+          "enabled": true,
+          "Moved By": "Whoever Touches It"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": 215,
+      "name": "Building_1",
+      "active": true,
+      "position": [21.473545, 4.8875227, 31.887493, -0.6857143],
+      "rotation": [0, 0, 0, 0, 0, 0],
+      "scale": [10, 10, 10, 10],
+      "components": [
+        {
+          "type": "MeshRenderer",
+          "enabled": true,
+          "Mesh": "Building_1",
+          "Material": "",
+          "Color": [1, 1, 1, 1],
+          "Texture": "Building_1/c276f7ee-colours_1.png",
+          "Normal Map": "",
+          "Normal Strength": 1,
+          "Mapping": "Fit Object",
+          "Texture Size": 1,
+          "Texture Offset": [0, 0, 0, 0],
+          "Pixelated": false,
+          "Pattern": "None",
+          "Pattern Color": [0.45, 0.45, 0.5, 1],
+          "Pattern Size": 0.5,
+          "Roughness": 0.85,
+          "Specular": 0.4,
+          "Emissive": [0, 0, 0, 1],
+          "Emission": 0,
+          "Shader": "",
+          "Properties": [],
+          "Blend": "Opaque",
+          "Opacity": 1,
+          "Depth": "Normal",
+          "Stencil": "Off",
+          "Stencil Value": 1,
+          "Render Order": 0,
+          "Cast Shadow": true,
+          "Outline": true
+        },
+        {
+          "type": "Collider",
+          "enabled": true,
+          "Shape": "Convex (from mesh)",
+          "Center": [0, 0, 0, 0],
+          "Size": [1, 1, 1, 1],
+          "Radius": 0.5,
+          "Friction": 0.5,
+          "Bounciness": 0.1,
+          "Is Trigger": false,
+          "Layer": "",
+          "Passes Through": ""
+        },
+        {
+          "type": "Carvable",
+          "enabled": true,
+          "Hole Size": 1,
+          "W Depth": 0,
+          "Break Speed": 8,
+          "Debris": 4,
+          "Force": 3,
+          "Debris Seconds": 8,
+          "Can Fall": true,
+          "Needs To Stand": 0.2,
+          "Fallen Seconds": 20,
+          "Inside": [0.45, 0.42, 0.4, 1],
+          "Most Holes": 64
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": 220,
+      "name": "Start Spot",
+      "active": true,
+      "position": [20.299759, 0, 19.63252, 0],
+      "rotation": [0, 0, 0, 0, 0, 0],
+      "scale": [1, 1, 1, 1],
+      "components": [
+        {
+          "type": "StartSpot",
+          "enabled": true,
+          "Player": "Golem_2",
+          "Seen by Others": "Where It Is",
+          "From W": -1,
+          "To W": 1
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": 221,
+      "prefab": "Building_2 Breakable",
+      "part": 1,
+      "name": "Building_2 Breakable",
+      "active": false,
+      "position": [0.13024974, 3.704189, -6.9013376, 0],
+      "rotation": [0, 0, 0, 0, 0, 0],
+      "scale": [10, 10, 10, 10],
+      "components": [
+        {
+          "type": "MeshRenderer",
+          "enabled": true,
+          "Mesh": "Building_2",
+          "Material": "",
+          "Color": [1, 1, 1, 1],
+          "Texture": "Building_2/40123c61-colours_1.png",
+          "Normal Map": "",
+          "Normal Strength": 1,
+          "Mapping": "Fit Object",
+          "Texture Size": 1,
+          "Texture Offset": [0, 0, 0, 0],
+          "Pixelated": false,
+          "Pattern": "None",
+          "Pattern Color": [0.45, 0.45, 0.5, 1],
+          "Pattern Size": 0.5,
+          "Roughness": 0.85,
+          "Specular": 0.4,
+          "Emissive": [0, 0, 0, 1],
+          "Emission": 0,
+          "Shader": "",
+          "Properties": [],
+          "Blend": "Opaque",
+          "Opacity": 1,
+          "Depth": "Normal",
+          "Stencil": "Off",
+          "Stencil Value": 1,
+          "Render Order": 0,
+          "Cast Shadow": true,
+          "Outline": true
+        },
+        {
+          "type": "Collider",
+          "enabled": true,
+          "Shape": "Convex (from mesh)",
+          "Center": [0, 0, 0, 0],
+          "Size": [1, 1, 1, 1],
+          "Radius": 0.5,
+          "Friction": 0.5,
+          "Bounciness": 0.1,
+          "Is Trigger": false,
+          "Layer": "",
+          "Passes Through": ""
+        },
+        {
+          "type": "Destructible",
+          "enabled": true,
+          "Pieces": "Building_2 Pieces",
+          "Health": 100,
+          "Break Speed": 30,
+          "Force": 4,
+          "Collider Seconds": 4,
+          "Piece Seconds": 0
+        },
+        {
+          "type": "Carvable",
+          "enabled": true,
+          "Hole Size": 1,
+          "W Depth": 0,
+          "Break Speed": 8,
+          "Debris": 1,
+          "Force": 3,
+          "Debris Seconds": 2,
+          "Can Fall": true,
+          "Needs To Stand": 0.2,
+          "Fallen Seconds": 20,
+          "Inside": [0.45, 0.42, 0.4, 1],
+          "Most Holes": 64
+        },
+        {
+          "type": "NetworkObject",
+          "enabled": true,
+          "Moved By": "Whoever Touches It"
+        }
+      ],
+      "children": [],
+      "changed": ["active", "scale", "Destructible/Break Speed", "+Carvable", "+NetworkObject"],
+      "without": []
+    },
+    {
+      "id": 222,
+      "prefab": "Building_2 Breakable",
+      "part": 1,
+      "name": "Building_2 Breakable",
+      "active": false,
+      "position": [-10.731325, 3.704189, -4.6719103, 0],
+      "rotation": [0, 0, 0, 0, 0, 0],
+      "scale": [10, 10, 10, 10],
+      "components": [
+        {
+          "type": "MeshRenderer",
+          "enabled": true,
+          "Mesh": "Building_2",
+          "Material": "",
+          "Color": [1, 1, 1, 1],
+          "Texture": "Building_2/40123c61-colours_1.png",
+          "Normal Map": "",
+          "Normal Strength": 1,
+          "Mapping": "Fit Object",
+          "Texture Size": 1,
+          "Texture Offset": [0, 0, 0, 0],
+          "Pixelated": false,
+          "Pattern": "None",
+          "Pattern Color": [0.45, 0.45, 0.5, 1],
+          "Pattern Size": 0.5,
+          "Roughness": 0.85,
+          "Specular": 0.4,
+          "Emissive": [0, 0, 0, 1],
+          "Emission": 0,
+          "Shader": "",
+          "Properties": [],
+          "Blend": "Opaque",
+          "Opacity": 1,
+          "Depth": "Normal",
+          "Stencil": "Off",
+          "Stencil Value": 1,
+          "Render Order": 0,
+          "Cast Shadow": true,
+          "Outline": true
+        },
+        {
+          "type": "Collider",
+          "enabled": true,
+          "Shape": "Convex (from mesh)",
+          "Center": [0, 0, 0, 0],
+          "Size": [1, 1, 1, 1],
+          "Radius": 0.5,
+          "Friction": 0.5,
+          "Bounciness": 0.1,
+          "Is Trigger": false,
+          "Layer": "",
+          "Passes Through": ""
+        },
+        {
+          "type": "Destructible",
+          "enabled": true,
+          "Pieces": "Building_2 Pieces",
+          "Health": 100,
+          "Break Speed": 30,
+          "Force": 4,
+          "Collider Seconds": 4,
+          "Piece Seconds": 0
+        },
+        {
+          "type": "Carvable",
+          "enabled": true,
+          "Hole Size": 1,
+          "W Depth": 0,
+          "Break Speed": 8,
+          "Debris": 1,
+          "Force": 3,
+          "Debris Seconds": 2,
+          "Can Fall": true,
+          "Needs To Stand": 0.2,
+          "Fallen Seconds": 20,
+          "Inside": [0.45, 0.42, 0.4, 1],
+          "Most Holes": 64
+        },
+        {
+          "type": "NetworkObject",
+          "enabled": true,
+          "Moved By": "Whoever Touches It"
+        }
+      ],
+      "children": [],
+      "changed": ["active", "scale", "Destructible/Break Speed", "+Carvable", "+NetworkObject"],
+      "without": []
+    },
+    {
+      "id": 223,
+      "prefab": "Building_2 Breakable",
+      "part": 1,
+      "name": "Building_2 Breakable",
+      "active": false,
+      "position": [-8.520146, 3.704189, -18.832756, 0],
+      "rotation": [0, 0, 0, 0, 0, 0],
+      "scale": [10, 10, 10, 10],
+      "components": [
+        {
+          "type": "MeshRenderer",
+          "enabled": true,
+          "Mesh": "Building_2",
+          "Material": "",
+          "Color": [1, 1, 1, 1],
+          "Texture": "Building_2/40123c61-colours_1.png",
+          "Normal Map": "",
+          "Normal Strength": 1,
+          "Mapping": "Fit Object",
+          "Texture Size": 1,
+          "Texture Offset": [0, 0, 0, 0],
+          "Pixelated": false,
+          "Pattern": "None",
+          "Pattern Color": [0.45, 0.45, 0.5, 1],
+          "Pattern Size": 0.5,
+          "Roughness": 0.85,
+          "Specular": 0.4,
+          "Emissive": [0, 0, 0, 1],
+          "Emission": 0,
+          "Shader": "",
+          "Properties": [],
+          "Blend": "Opaque",
+          "Opacity": 1,
+          "Depth": "Normal",
+          "Stencil": "Off",
+          "Stencil Value": 1,
+          "Render Order": 0,
+          "Cast Shadow": true,
+          "Outline": true
+        },
+        {
+          "type": "Collider",
+          "enabled": true,
+          "Shape": "Convex (from mesh)",
+          "Center": [0, 0, 0, 0],
+          "Size": [1, 1, 1, 1],
+          "Radius": 0.5,
+          "Friction": 0.5,
+          "Bounciness": 0.1,
+          "Is Trigger": false,
+          "Layer": "",
+          "Passes Through": ""
+        },
+        {
+          "type": "Destructible",
+          "enabled": true,
+          "Pieces": "Building_2 Pieces",
+          "Health": 100,
+          "Break Speed": 30,
+          "Force": 4,
+          "Collider Seconds": 4,
+          "Piece Seconds": 0
+        },
+        {
+          "type": "Carvable",
+          "enabled": true,
+          "Hole Size": 1,
+          "W Depth": 0,
+          "Break Speed": 8,
+          "Debris": 1,
+          "Force": 3,
+          "Debris Seconds": 2,
+          "Can Fall": true,
+          "Needs To Stand": 0.2,
+          "Fallen Seconds": 20,
+          "Inside": [0.45, 0.42, 0.4, 1],
+          "Most Holes": 64
+        },
+        {
+          "type": "NetworkObject",
+          "enabled": true,
+          "Moved By": "Whoever Touches It"
+        }
+      ],
+      "children": [],
+      "changed": ["active", "scale", "Destructible/Break Speed", "+Carvable", "+NetworkObject"],
+      "without": []
+    },
+    {
+      "id": 224,
+      "prefab": "Building_2 Breakable",
+      "part": 1,
+      "name": "Building_2 Breakable",
+      "active": false,
+      "position": [0.36680317, 3.704189, -18.832756, 0],
+      "rotation": [0, 0, 0, 0, 0, 0],
+      "scale": [10, 10, 10, 10],
+      "components": [
+        {
+          "type": "MeshRenderer",
+          "enabled": true,
+          "Mesh": "Building_2",
+          "Material": "",
+          "Color": [1, 1, 1, 1],
+          "Texture": "Building_2/40123c61-colours_1.png",
+          "Normal Map": "",
+          "Normal Strength": 1,
+          "Mapping": "Fit Object",
+          "Texture Size": 1,
+          "Texture Offset": [0, 0, 0, 0],
+          "Pixelated": false,
+          "Pattern": "None",
+          "Pattern Color": [0.45, 0.45, 0.5, 1],
+          "Pattern Size": 0.5,
+          "Roughness": 0.85,
+          "Specular": 0.4,
+          "Emissive": [0, 0, 0, 1],
+          "Emission": 0,
+          "Shader": "",
+          "Properties": [],
+          "Blend": "Opaque",
+          "Opacity": 1,
+          "Depth": "Normal",
+          "Stencil": "Off",
+          "Stencil Value": 1,
+          "Render Order": 0,
+          "Cast Shadow": true,
+          "Outline": true
+        },
+        {
+          "type": "Collider",
+          "enabled": true,
+          "Shape": "Convex (from mesh)",
+          "Center": [0, 0, 0, 0],
+          "Size": [1, 1, 1, 1],
+          "Radius": 0.5,
+          "Friction": 0.5,
+          "Bounciness": 0.1,
+          "Is Trigger": false,
+          "Layer": "",
+          "Passes Through": ""
+        },
+        {
+          "type": "Destructible",
+          "enabled": true,
+          "Pieces": "Building_2 Pieces",
+          "Health": 100,
+          "Break Speed": 30,
+          "Force": 4,
+          "Collider Seconds": 4,
+          "Piece Seconds": 0
+        },
+        {
+          "type": "Carvable",
+          "enabled": true,
+          "Hole Size": 1,
+          "W Depth": 0,
+          "Break Speed": 8,
+          "Debris": 1,
+          "Force": 3,
+          "Debris Seconds": 2,
+          "Can Fall": true,
+          "Needs To Stand": 0.2,
+          "Fallen Seconds": 20,
+          "Inside": [0.45, 0.42, 0.4, 1],
+          "Most Holes": 64
+        },
+        {
+          "type": "NetworkObject",
+          "enabled": true,
+          "Moved By": "Whoever Touches It"
+        }
+      ],
+      "children": [],
+      "changed": ["active", "scale", "Destructible/Break Speed", "+Carvable", "+NetworkObject"],
+      "without": []
+    },
+    {
+      "id": 225,
+      "prefab": "Shotgun",
+      "part": 1,
+      "name": "Shotgun",
+      "active": true,
+      "position": [-4.5, 0, -8.927812, 0],
+      "rotation": [0, 0, 0, 0, 0, 0],
+      "scale": [1, 1, 1, 1],
+      "components": [
+        {
+          "type": "Weapon",
+          "enabled": true,
+          "Damage": 8,
+          "Building Damage": 2.5,
+          "Shots Per Second": 1.2,
+          "Automatic": false,
+          "Pellets": 8,
+          "Spread": 4,
+          "Range": 70,
+          "Hole Size": 3,
+          "Kick": 0.5,
+          "Two Handed": true,
+          "Front Hand": 0.27,
+          "Raise Time": 0.08,
+          "Hold Time": 0.6,
+          "Particle": "Sparks"
+        },
+        {
+          "type": "PickUpWeapon",
+          "enabled": true
+        },
+        {
+          "type": "Collider",
+          "enabled": true,
+          "Shape": "Hyperbox",
+          "Center": [0, 0.06, 0.12, 0],
+          "Size": [0.05, 0.2, 1, 1],
+          "Radius": 0.5,
+          "Friction": 0.5,
+          "Bounciness": 0.1,
+          "Is Trigger": true,
+          "Layer": "",
+          "Passes Through": ""
+        },
+        {
+          "type": "Shoot",
+          "enabled": true
+        }
+      ],
+      "children": [
+        {
+          "id": 226,
+          "part": 2,
+          "name": "Grip",
+          "active": true,
+          "position": [0, 0.015, -0.03, 0],
+          "rotation": [0, 0, -35, 0, 0, 0],
+          "scale": [0.045, 0.11, 0.055, 0.3],
+          "components": [
+            {
+              "type": "MeshRenderer",
+              "enabled": true,
+              "Mesh": "Tesseract",
+              "Material": "",
+              "Color": [0.32, 0.17, 0.08, 1],
+              "Texture": "",
+              "Normal Map": "",
+              "Normal Strength": 1,
+              "Mapping": "Fit Object",
+              "Texture Size": 1,
+              "Texture Offset": [0, 0, 0, 0],
+              "Pixelated": false,
+              "Pattern": "None",
+              "Pattern Color": [0.45, 0.45, 0.5, 1],
+              "Pattern Size": 0.5,
+              "Roughness": 0.35,
+              "Specular": 0.8,
+              "Emissive": [0, 0, 0, 1],
+              "Emission": 0,
+              "Shader": "",
+              "Properties": [],
+              "Blend": "Opaque",
+              "Opacity": 1,
+              "Depth": "Normal",
+              "Stencil": "Off",
+              "Stencil Value": 1,
+              "Render Order": 0,
+              "Cast Shadow": true,
+              "Outline": true
+            }
+          ],
+          "children": [],
+          "changed": []
+        },
+        {
+          "id": 227,
+          "part": 3,
+          "name": "Body",
+          "active": true,
+          "position": [0, 0.095, 0.05, 0],
+          "rotation": [0, 0, 0, 0, 0, 0],
+          "scale": [0.07, 0.095, 0.24, 0.3],
+          "components": [
+            {
+              "type": "MeshRenderer",
+              "enabled": true,
+              "Mesh": "Tesseract",
+              "Material": "",
+              "Color": [0.16, 0.18, 0.22, 1],
+              "Texture": "",
+              "Normal Map": "",
+              "Normal Strength": 1,
+              "Mapping": "Fit Object",
+              "Texture Size": 1,
+              "Texture Offset": [0, 0, 0, 0],
+              "Pixelated": false,
+              "Pattern": "None",
+              "Pattern Color": [0.45, 0.45, 0.5, 1],
+              "Pattern Size": 0.5,
+              "Roughness": 0.35,
+              "Specular": 0.8,
+              "Emissive": [0, 0, 0, 1],
+              "Emission": 0,
+              "Shader": "",
+              "Properties": [],
+              "Blend": "Opaque",
+              "Opacity": 1,
+              "Depth": "Normal",
+              "Stencil": "Off",
+              "Stencil Value": 1,
+              "Render Order": 0,
+              "Cast Shadow": true,
+              "Outline": true
+            }
+          ],
+          "children": [],
+          "changed": []
+        },
+        {
+          "id": 228,
+          "part": 4,
+          "name": "Barrel",
+          "active": true,
+          "position": [0, 0.12, 0.37, 0],
+          "rotation": [0, 0, 90, 0, 0, 0],
+          "scale": [0.045, 0.42, 0.045, 0.3],
+          "components": [
+            {
+              "type": "MeshRenderer",
+              "enabled": true,
+              "Mesh": "Cubinder",
+              "Material": "",
+              "Color": [0.07, 0.08, 0.1, 1],
+              "Texture": "",
+              "Normal Map": "",
+              "Normal Strength": 1,
+              "Mapping": "Fit Object",
+              "Texture Size": 1,
+              "Texture Offset": [0, 0, 0, 0],
+              "Pixelated": false,
+              "Pattern": "None",
+              "Pattern Color": [0.45, 0.45, 0.5, 1],
+              "Pattern Size": 0.5,
+              "Roughness": 0.35,
+              "Specular": 0.8,
+              "Emissive": [0, 0, 0, 1],
+              "Emission": 0,
+              "Shader": "",
+              "Properties": [],
+              "Blend": "Opaque",
+              "Opacity": 1,
+              "Depth": "Normal",
+              "Stencil": "Off",
+              "Stencil Value": 1,
+              "Render Order": 0,
+              "Cast Shadow": true,
+              "Outline": true
+            }
+          ],
+          "children": [],
+          "changed": []
+        },
+        {
+          "id": 229,
+          "part": 5,
+          "name": "Tube",
+          "active": true,
+          "position": [0, 0.075, 0.33, 0],
+          "rotation": [0, 0, 90, 0, 0, 0],
+          "scale": [0.04, 0.34, 0.04, 0.3],
+          "components": [
+            {
+              "type": "MeshRenderer",
+              "enabled": true,
+              "Mesh": "Cubinder",
+              "Material": "",
+              "Color": [0.16, 0.18, 0.22, 1],
+              "Texture": "",
+              "Normal Map": "",
+              "Normal Strength": 1,
+              "Mapping": "Fit Object",
+              "Texture Size": 1,
+              "Texture Offset": [0, 0, 0, 0],
+              "Pixelated": false,
+              "Pattern": "None",
+              "Pattern Color": [0.45, 0.45, 0.5, 1],
+              "Pattern Size": 0.5,
+              "Roughness": 0.35,
+              "Specular": 0.8,
+              "Emissive": [0, 0, 0, 1],
+              "Emission": 0,
+              "Shader": "",
+              "Properties": [],
+              "Blend": "Opaque",
+              "Opacity": 1,
+              "Depth": "Normal",
+              "Stencil": "Off",
+              "Stencil Value": 1,
+              "Render Order": 0,
+              "Cast Shadow": true,
+              "Outline": true
+            }
+          ],
+          "children": [],
+          "changed": []
+        },
+        {
+          "id": 230,
+          "part": 6,
+          "name": "Pump",
+          "active": true,
+          "position": [0, 0.072, 0.28, 0],
+          "rotation": [0, 0, 0, 0, 0, 0],
+          "scale": [0.07, 0.06, 0.15, 0.3],
+          "components": [
+            {
+              "type": "MeshRenderer",
+              "enabled": true,
+              "Mesh": "Tesseract",
+              "Material": "",
+              "Color": [0.32, 0.17, 0.08, 1],
+              "Texture": "",
+              "Normal Map": "",
+              "Normal Strength": 1,
+              "Mapping": "Fit Object",
+              "Texture Size": 1,
+              "Texture Offset": [0, 0, 0, 0],
+              "Pixelated": false,
+              "Pattern": "None",
+              "Pattern Color": [0.45, 0.45, 0.5, 1],
+              "Pattern Size": 0.5,
+              "Roughness": 0.35,
+              "Specular": 0.8,
+              "Emissive": [0, 0, 0, 1],
+              "Emission": 0,
+              "Shader": "",
+              "Properties": [],
+              "Blend": "Opaque",
+              "Opacity": 1,
+              "Depth": "Normal",
+              "Stencil": "Off",
+              "Stencil Value": 1,
+              "Render Order": 0,
+              "Cast Shadow": true,
+              "Outline": true
+            }
+          ],
+          "children": [],
+          "changed": []
+        },
+        {
+          "id": 231,
+          "part": 7,
+          "name": "Stock",
+          "active": true,
+          "position": [0, 0.055, -0.15, 0],
+          "rotation": [0, 0, -14, 0, 0, 0],
+          "scale": [0.045, 0.08, 0.2, 0.3],
+          "components": [
+            {
+              "type": "MeshRenderer",
+              "enabled": true,
+              "Mesh": "Tesseract",
+              "Material": "",
+              "Color": [0.32, 0.17, 0.08, 1],
+              "Texture": "",
+              "Normal Map": "",
+              "Normal Strength": 1,
+              "Mapping": "Fit Object",
+              "Texture Size": 1,
+              "Texture Offset": [0, 0, 0, 0],
+              "Pixelated": false,
+              "Pattern": "None",
+              "Pattern Color": [0.45, 0.45, 0.5, 1],
+              "Pattern Size": 0.5,
+              "Roughness": 0.35,
+              "Specular": 0.8,
+              "Emissive": [0, 0, 0, 1],
+              "Emission": 0,
+              "Shader": "",
+              "Properties": [],
+              "Blend": "Opaque",
+              "Opacity": 1,
+              "Depth": "Normal",
+              "Stencil": "Off",
+              "Stencil Value": 1,
+              "Render Order": 0,
+              "Cast Shadow": true,
+              "Outline": true
+            }
+          ],
+          "children": [],
+          "changed": []
+        },
+        {
+          "id": 232,
+          "part": 8,
+          "name": "Stock End",
+          "active": true,
+          "position": [0, 0.03, -0.25, 0],
+          "rotation": [0, 0, -14, 0, 0, 0],
+          "scale": [0.05, 0.12, 0.025, 0.3],
+          "components": [
+            {
+              "type": "MeshRenderer",
+              "enabled": true,
+              "Mesh": "Tesseract",
+              "Material": "",
+              "Color": [0.07, 0.08, 0.1, 1],
+              "Texture": "",
+              "Normal Map": "",
+              "Normal Strength": 1,
+              "Mapping": "Fit Object",
+              "Texture Size": 1,
+              "Texture Offset": [0, 0, 0, 0],
+              "Pixelated": false,
+              "Pattern": "None",
+              "Pattern Color": [0.45, 0.45, 0.5, 1],
+              "Pattern Size": 0.5,
+              "Roughness": 0.35,
+              "Specular": 0.8,
+              "Emissive": [0, 0, 0, 1],
+              "Emission": 0,
+              "Shader": "",
+              "Properties": [],
+              "Blend": "Opaque",
+              "Opacity": 1,
+              "Depth": "Normal",
+              "Stencil": "Off",
+              "Stencil Value": 1,
+              "Render Order": 0,
+              "Cast Shadow": true,
+              "Outline": true
+            }
+          ],
+          "children": [],
+          "changed": []
+        },
+        {
+          "id": 233,
+          "part": 9,
+          "name": "Shells",
+          "active": true,
+          "position": [0.042, 0.1, 0.05, 0],
+          "rotation": [0, 0, 0, 0, 0, 0],
+          "scale": [0.015, 0.05, 0.13, 0.3],
+          "components": [
+            {
+              "type": "MeshRenderer",
+              "enabled": true,
+              "Mesh": "Tesseract",
+              "Material": "",
+              "Color": [1, 0.25, 0.15, 1],
+              "Texture": "",
+              "Normal Map": "",
+              "Normal Strength": 1,
+              "Mapping": "Fit Object",
+              "Texture Size": 1,
+              "Texture Offset": [0, 0, 0, 0],
+              "Pixelated": false,
+              "Pattern": "None",
+              "Pattern Color": [0.45, 0.45, 0.5, 1],
+              "Pattern Size": 0.5,
+              "Roughness": 0.35,
+              "Specular": 0.8,
+              "Emissive": [1, 0.25, 0.15, 1],
+              "Emission": 0.5,
+              "Shader": "",
+              "Properties": [],
+              "Blend": "Opaque",
+              "Opacity": 1,
+              "Depth": "Normal",
+              "Stencil": "Off",
+              "Stencil Value": 1,
+              "Render Order": 0,
+              "Cast Shadow": true,
+              "Outline": true
+            }
+          ],
+          "children": [],
+          "changed": []
+        },
+        {
+          "id": 234,
+          "part": 10,
+          "name": "Sight",
+          "active": true,
+          "position": [0, 0.148, 0.56, 0],
+          "rotation": [0, 0, 0, 0, 0, 0],
+          "scale": [0.012, 0.014, 0.02, 0.3],
+          "components": [
+            {
+              "type": "MeshRenderer",
+              "enabled": true,
+              "Mesh": "Tesseract",
+              "Material": "",
+              "Color": [1, 0.25, 0.15, 1],
+              "Texture": "",
+              "Normal Map": "",
+              "Normal Strength": 1,
+              "Mapping": "Fit Object",
+              "Texture Size": 1,
+              "Texture Offset": [0, 0, 0, 0],
+              "Pixelated": false,
+              "Pattern": "None",
+              "Pattern Color": [0.45, 0.45, 0.5, 1],
+              "Pattern Size": 0.5,
+              "Roughness": 0.35,
+              "Specular": 0.8,
+              "Emissive": [1, 0.25, 0.15, 1],
+              "Emission": 1.5,
+              "Shader": "",
+              "Properties": [],
+              "Blend": "Opaque",
+              "Opacity": 1,
+              "Depth": "Normal",
+              "Stencil": "Off",
+              "Stencil Value": 1,
+              "Render Order": 0,
+              "Cast Shadow": true,
+              "Outline": true
+            }
+          ],
+          "children": [],
+          "changed": []
+        }
+      ],
+      "changed": ["+PickUpWeapon", "+Collider", "+Shoot"],
+      "without": []
+    },
+    {
+      "id": 235,
+      "name": "Endless Space",
+      "active": true,
+      "position": [-9, 0, 7, 0],
+      "rotation": [0, 0, 0, 0, 0, 0],
+      "scale": [1, 1, 1, 1],
+      "components": [
+        {
+          "type": "EndlessSpace",
+          "enabled": true,
+          "Size": [200, 0, 200, 0],
+          "View Distance": 200
+        }
+      ],
+      "children": [
+        {
+          "id": 236,
+          "name": "Barrier X",
+          "active": true,
+          "position": [40, 4, 0, 0],
+          "rotation": [0, 0, 0, 0, 0, 0],
+          "scale": [0.02, 8, 72, 200],
+          "components": [
+            {
+              "type": "MeshRenderer",
+              "enabled": true,
+              "Mesh": "Tesseract",
+              "Material": "",
+              "Color": [0.35, 0.8, 1, 1],
+              "Texture": "",
+              "Normal Map": "",
+              "Normal Strength": 1,
+              "Mapping": "Fit Object",
+              "Texture Size": 1,
+              "Texture Offset": [0, 0, 0, 0],
+              "Pixelated": false,
+              "Pattern": "None",
+              "Pattern Color": [0.45, 0.45, 0.5, 1],
+              "Pattern Size": 0.5,
+              "Roughness": 0.5,
+              "Specular": 0.4,
+              "Emissive": [0.3, 0.8, 1, 1],
+              "Emission": 0.5,
+              "Shader": "",
+              "Properties": [],
+              "Blend": "Transparent",
+              "Opacity": 0.1,
+              "Depth": "Normal",
+              "Stencil": "Off",
+              "Stencil Value": 1,
+              "Render Order": 0,
+              "Cast Shadow": false,
+              "Outline": false
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": 237,
+          "name": "Barrier Z",
+          "active": true,
+          "position": [0, 4, 36, 0],
+          "rotation": [0, 0, 0, 0, 0, 0],
+          "scale": [80, 8, 0.02, 200],
+          "components": [
+            {
+              "type": "MeshRenderer",
+              "enabled": true,
+              "Mesh": "Tesseract",
+              "Material": "",
+              "Color": [0.35, 0.8, 1, 1],
+              "Texture": "",
+              "Normal Map": "",
+              "Normal Strength": 1,
+              "Mapping": "Fit Object",
+              "Texture Size": 1,
+              "Texture Offset": [0, 0, 0, 0],
+              "Pixelated": false,
+              "Pattern": "None",
+              "Pattern Color": [0.45, 0.45, 0.5, 1],
+              "Pattern Size": 0.5,
+              "Roughness": 0.5,
+              "Specular": 0.4,
+              "Emissive": [0.3, 0.8, 1, 1],
+              "Emission": 0.5,
+              "Shader": "",
+              "Properties": [],
+              "Blend": "Transparent",
+              "Opacity": 0.1,
+              "Depth": "Normal",
+              "Stencil": "Off",
+              "Stencil Value": 1,
+              "Render Order": 0,
+              "Cast Shadow": false,
+              "Outline": false
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": 238,
+          "name": "Barrier X Line",
+          "active": true,
+          "position": [40, 0.03, 0, 0],
+          "rotation": [0, 0, 0, 0, 0, 0],
+          "scale": [0.08, 0.06, 72, 200],
+          "components": [
+            {
+              "type": "MeshRenderer",
+              "enabled": true,
+              "Mesh": "Tesseract",
+              "Material": "",
+              "Color": [0.35, 0.8, 1, 1],
+              "Texture": "",
+              "Normal Map": "",
+              "Normal Strength": 1,
+              "Mapping": "Fit Object",
+              "Texture Size": 1,
+              "Texture Offset": [0, 0, 0, 0],
+              "Pixelated": false,
+              "Pattern": "None",
+              "Pattern Color": [0.45, 0.45, 0.5, 1],
+              "Pattern Size": 0.5,
+              "Roughness": 0.5,
+              "Specular": 0.4,
+              "Emissive": [0.3, 0.8, 1, 1],
+              "Emission": 1,
+              "Shader": "",
+              "Properties": [],
+              "Blend": "Opaque",
+              "Opacity": 1,
+              "Depth": "Normal",
+              "Stencil": "Off",
+              "Stencil Value": 1,
+              "Render Order": 0,
+              "Cast Shadow": false,
+              "Outline": false
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": 239,
+          "name": "Barrier Z Line",
+          "active": true,
+          "position": [0, 0.03, 36, 0],
+          "rotation": [0, 0, 0, 0, 0, 0],
+          "scale": [80, 0.06, 0.08, 200],
+          "components": [
+            {
+              "type": "MeshRenderer",
+              "enabled": true,
+              "Mesh": "Tesseract",
+              "Material": "",
+              "Color": [0.35, 0.8, 1, 1],
+              "Texture": "",
+              "Normal Map": "",
+              "Normal Strength": 1,
+              "Mapping": "Fit Object",
+              "Texture Size": 1,
+              "Texture Offset": [0, 0, 0, 0],
+              "Pixelated": false,
+              "Pattern": "None",
+              "Pattern Color": [0.45, 0.45, 0.5, 1],
+              "Pattern Size": 0.5,
+              "Roughness": 0.5,
+              "Specular": 0.4,
+              "Emissive": [0.3, 0.8, 1, 1],
+              "Emission": 1,
+              "Shader": "",
+              "Properties": [],
+              "Blend": "Opaque",
+              "Opacity": 1,
+              "Depth": "Normal",
+              "Stencil": "Off",
+              "Stencil Value": 1,
+              "Render Order": 0,
+              "Cast Shadow": false,
+              "Outline": false
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": 242,
+      "name": "Wall_1-textured",
+      "active": true,
+      "position": [-8.354361, 1, -12.762739, 1.404651],
+      "rotation": [0, 0, 0, 0, 0, 0],
+      "scale": [6.6049347, 2, 1, 1],
+      "components": [
+        {
+          "type": "MeshRenderer",
+          "enabled": true,
+          "Mesh": "Wall_1-textured",
+          "Material": "",
+          "Color": [1, 1, 1, 1],
+          "Texture": "Wall_1-textured/bee09ea5-colours_1.png",
+          "Normal Map": "",
+          "Normal Strength": 1,
+          "Mapping": "Fit Object",
+          "Texture Size": 1,
+          "Texture Offset": [0, 0, 0, 0],
+          "Pixelated": false,
+          "Pattern": "None",
+          "Pattern Color": [0.45, 0.45, 0.5, 1],
+          "Pattern Size": 0.5,
+          "Roughness": 0.85,
+          "Specular": 0.4,
+          "Emissive": [0, 0, 0, 1],
+          "Emission": 0,
+          "Shader": "",
+          "Properties": [],
+          "Blend": "Opaque",
+          "Opacity": 1,
+          "Depth": "Normal",
+          "Stencil": "Off",
+          "Stencil Value": 1,
+          "Render Order": 0,
+          "Cast Shadow": true,
+          "Outline": true
+        },
+        {
+          "type": "Collider",
+          "enabled": true,
+          "Shape": "Convex (from mesh)",
+          "Center": [0, 0, 0, 0],
+          "Size": [1, 1, 1, 1],
+          "Radius": 0.5,
+          "Friction": 0.5,
+          "Bounciness": 0.1,
+          "Is Trigger": false,
+          "Layer": "",
+          "Passes Through": ""
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": 243,
+      "name": "Wall_1-textured",
+      "active": true,
+      "position": [-5.2156825, 1, -9.5475025, 1.404651],
+      "rotation": [0, 90, 0, 0, 0, 0],
+      "scale": [6.6049347, 2, 1, 1],
+      "components": [
+        {
+          "type": "MeshRenderer",
+          "enabled": true,
+          "Mesh": "Wall_1-textured",
+          "Material": "",
+          "Color": [1, 1, 1, 1],
+          "Texture": "Wall_1-textured/bee09ea5-colours_1.png",
+          "Normal Map": "",
+          "Normal Strength": 1,
+          "Mapping": "Fit Object",
+          "Texture Size": 1,
+          "Texture Offset": [0, 0, 0, 0],
+          "Pixelated": false,
+          "Pattern": "None",
+          "Pattern Color": [0.45, 0.45, 0.5, 1],
+          "Pattern Size": 0.5,
+          "Roughness": 0.85,
+          "Specular": 0.4,
+          "Emissive": [0, 0, 0, 1],
+          "Emission": 0,
+          "Shader": "",
+          "Properties": [],
+          "Blend": "Opaque",
+          "Opacity": 1,
+          "Depth": "Normal",
+          "Stencil": "Off",
+          "Stencil Value": 1,
+          "Render Order": 0,
+          "Cast Shadow": true,
+          "Outline": true
+        },
+        {
+          "type": "Collider",
+          "enabled": true,
+          "Shape": "Convex (from mesh)",
+          "Center": [0, 0, 0, 0],
+          "Size": [1, 1, 1, 1],
+          "Radius": 0.5,
+          "Friction": 0.5,
+          "Bounciness": 0.1,
+          "Is Trigger": false,
+          "Layer": "",
+          "Passes Through": ""
+        }
+      ],
+      "children": []
+    }
   ],
-  "Sky Horizon": [
-   0.74,
-   0.8,
-   0.9,
-   1
-  ],
-  "Ground": [
-   0.28,
-   0.27,
-   0.3,
-   1
-  ],
-  "Ambient": 0.55,
-  "Fog Density": 0.025,
-  "Gravity": [
-   0,
-   -9.81,
-   0,
-   0
-  ],
-  "Passthrough": false
- },
- "objects": [
-  {
-   "id": 1,
-   "name": "Sun",
-   "active": true,
-   "position": [
-    0,
-    10,
-    0,
-    0
-   ],
-   "rotation": [
-    -37.0045,
-    -22.76048,
-    -33.82585,
-    0,
-    0,
-    0
-   ],
-   "scale": [
-    1,
-    1,
-    1,
-    1
-   ],
-   "components": [
-    {
-     "type": "Light",
-     "enabled": true,
-     "Type": "Directional",
-     "Color": [
-      1,
-      0.96,
-      0.88,
-      1
-     ],
-     "Intensity": 2.2,
-     "Range": 8
-    }
-   ],
-   "children": []
-  },
-  {
-   "id": 3,
-   "name": "Start Spot",
-   "active": true,
-   "position": [
-    -18,
-    0,
-    -4,
-    0
-   ],
-   "rotation": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
-   ],
-   "scale": [
-    1,
-    1,
-    1,
-    1
-   ],
-   "components": [
-    {
-     "type": "StartSpot",
-     "enabled": true,
-     "Player": "Golem_2",
-     "Seen by Others": "Where It Is",
-     "From W": -1,
-     "To W": 1
-    }
-   ],
-   "children": []
-  },
-  {
-   "id": 4,
-   "name": "Terrain",
-   "active": true,
-   "position": [
-    -18,
-    0,
-    -4,
-    0
-   ],
-   "rotation": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
-   ],
-   "scale": [
-    500,
-    0.01,
-    499.99997,
-    499.99997
-   ],
-   "components": [
-    {
-     "type": "MeshRenderer",
-     "enabled": true,
-     "Mesh": "Terrain",
-     "Material": "",
-     "Color": [
-      0.8,
-      0.8,
-      0.82,
-      1
-     ],
-     "Texture": "",
-     "Normal Map": "",
-     "Normal Strength": 1,
-     "Mapping": "Fit Object",
-     "Texture Size": 1,
-     "Texture Offset": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "Pixelated": false,
-     "Pattern": "Grid",
-     "Pattern Color": [
-      0.45,
-      0.45,
-      0.5,
-      1
-     ],
-     "Pattern Size": 0.5,
-     "Roughness": 0.5,
-     "Specular": 0.4,
-     "Emissive": [
-      0,
-      0,
-      0,
-      1
-     ],
-     "Emission": 0,
-     "Shader": "",
-     "Properties": [],
-     "Blend": "Opaque",
-     "Opacity": 1,
-     "Depth": "Normal",
-     "Stencil": "Off",
-     "Stencil Value": 1,
-     "Render Order": 0,
-     "Cast Shadow": true,
-     "Outline": true
-    },
-    {
-     "type": "Collider",
-     "enabled": true,
-     "Shape": "Terrain",
-     "Center": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "Size": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "Radius": 0.5,
-     "Friction": 0.5,
-     "Bounciness": 0.1,
-     "Is Trigger": false,
-     "Layer": "",
-     "Passes Through": ""
-    }
-   ],
-   "children": []
-  },
-  {
-   "id": 210,
-   "name": "Building_1",
-   "active": true,
-   "position": [
-    -35.5,
-    4.8454256,
-    3.5,
-    2.8380952
-   ],
-   "rotation": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
-   ],
-   "scale": [
-    10,
-    10,
-    10,
-    10
-   ],
-   "components": [
-    {
-     "type": "MeshRenderer",
-     "enabled": true,
-     "Mesh": "Building_1",
-     "Material": "",
-     "Color": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "Texture": "Building_1/c276f7ee-colours_1.png",
-     "Normal Map": "",
-     "Normal Strength": 1,
-     "Mapping": "Fit Object",
-     "Texture Size": 1,
-     "Texture Offset": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "Pixelated": false,
-     "Pattern": "None",
-     "Pattern Color": [
-      0.45,
-      0.45,
-      0.5,
-      1
-     ],
-     "Pattern Size": 0.5,
-     "Roughness": 0.85,
-     "Specular": 0.4,
-     "Emissive": [
-      0,
-      0,
-      0,
-      1
-     ],
-     "Emission": 0,
-     "Shader": "",
-     "Properties": [],
-     "Blend": "Opaque",
-     "Opacity": 1,
-     "Depth": "Normal",
-     "Stencil": "Off",
-     "Stencil Value": 1,
-     "Render Order": 0,
-     "Cast Shadow": true,
-     "Outline": true
-    },
-    {
-     "type": "Collider",
-     "enabled": true,
-     "Shape": "Convex (from mesh)",
-     "Center": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "Size": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "Radius": 0.5,
-     "Friction": 0.5,
-     "Bounciness": 0.1,
-     "Is Trigger": false,
-     "Layer": "",
-     "Passes Through": ""
-    }
-   ],
-   "children": []
-  },
-  {
-   "id": 211,
-   "name": "Monolith_1-textured",
-   "active": true,
-   "position": [
-    -40,
-    4.4022355,
-    -14,
-    -1.3142858
-   ],
-   "rotation": [
-    -2.1596296,
-    -11.113392,
-    -0.8277964,
-    0,
-    0,
-    0
-   ],
-   "scale": [
-    10,
-    10,
-    10,
-    10
-   ],
-   "components": [
-    {
-     "type": "MeshRenderer",
-     "enabled": true,
-     "Mesh": "Monolith_1-textured",
-     "Material": "",
-     "Color": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "Texture": "Monolith_1-textured/a1898c17-colours_1.png",
-     "Normal Map": "",
-     "Normal Strength": 1,
-     "Mapping": "Fit Object",
-     "Texture Size": 1,
-     "Texture Offset": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "Pixelated": false,
-     "Pattern": "None",
-     "Pattern Color": [
-      0.45,
-      0.45,
-      0.5,
-      1
-     ],
-     "Pattern Size": 0.5,
-     "Roughness": 0.85,
-     "Specular": 0.4,
-     "Emissive": [
-      0,
-      0,
-      0,
-      1
-     ],
-     "Emission": 0,
-     "Shader": "",
-     "Properties": [],
-     "Blend": "Opaque",
-     "Opacity": 1,
-     "Depth": "Normal",
-     "Stencil": "Off",
-     "Stencil Value": 1,
-     "Render Order": 0,
-     "Cast Shadow": true,
-     "Outline": true
-    },
-    {
-     "type": "Collider",
-     "enabled": true,
-     "Shape": "Convex (from mesh)",
-     "Center": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "Size": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "Radius": 0.5,
-     "Friction": 0.5,
-     "Bounciness": 0.1,
-     "Is Trigger": false,
-     "Layer": "",
-     "Passes Through": ""
-    }
-   ],
-   "children": []
-  },
-  {
-   "id": 212,
-   "name": "Scrap_3-textured",
-   "active": true,
-   "position": [
-    -35.135838,
-    1.5368786,
-    -0.16871382,
-    -3.6108913
-   ],
-   "rotation": [
-    0,
-    0,
-    40.476772,
-    0,
-    0,
-    0
-   ],
-   "scale": [
-    4.46,
-    4.46,
-    4.46,
-    4.46
-   ],
-   "components": [
-    {
-     "type": "MeshRenderer",
-     "enabled": true,
-     "Mesh": "Scrap_3-textured",
-     "Material": "",
-     "Color": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "Texture": "Scrap_3-textured/2f678852-colours_1.png",
-     "Normal Map": "",
-     "Normal Strength": 1,
-     "Mapping": "Fit Object",
-     "Texture Size": 1,
-     "Texture Offset": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "Pixelated": false,
-     "Pattern": "None",
-     "Pattern Color": [
-      0.45,
-      0.45,
-      0.5,
-      1
-     ],
-     "Pattern Size": 0.5,
-     "Roughness": 0.85,
-     "Specular": 0.4,
-     "Emissive": [
-      0,
-      0,
-      0,
-      1
-     ],
-     "Emission": 0,
-     "Shader": "",
-     "Properties": [],
-     "Blend": "Opaque",
-     "Opacity": 1,
-     "Depth": "Normal",
-     "Stencil": "Off",
-     "Stencil Value": 1,
-     "Render Order": 0,
-     "Cast Shadow": true,
-     "Outline": true
-    },
-    {
-     "type": "Collider",
-     "enabled": true,
-     "Shape": "Convex (from mesh)",
-     "Center": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "Size": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "Radius": 0.5,
-     "Friction": 0.5,
-     "Bounciness": 0.1,
-     "Is Trigger": false,
-     "Layer": "",
-     "Passes Through": ""
-    }
-   ],
-   "children": []
-  },
-  {
-   "id": 213,
-   "name": "Rumble_2",
-   "active": true,
-   "position": [
-    -24.628813,
-    0.21218038,
-    6.18972,
-    -0.5
-   ],
-   "rotation": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
-   ],
-   "scale": [
-    1,
-    1,
-    1,
-    1
-   ],
-   "components": [
-    {
-     "type": "MeshRenderer",
-     "enabled": true,
-     "Mesh": "Rumble_2",
-     "Material": "",
-     "Color": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "Texture": "Rumble_2/141acda5-colours_1.png",
-     "Normal Map": "",
-     "Normal Strength": 1,
-     "Mapping": "Fit Object",
-     "Texture Size": 1,
-     "Texture Offset": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "Pixelated": false,
-     "Pattern": "None",
-     "Pattern Color": [
-      0.45,
-      0.45,
-      0.5,
-      1
-     ],
-     "Pattern Size": 0.5,
-     "Roughness": 0.85,
-     "Specular": 0.4,
-     "Emissive": [
-      0,
-      0,
-      0,
-      1
-     ],
-     "Emission": 0,
-     "Shader": "",
-     "Properties": [],
-     "Blend": "Opaque",
-     "Opacity": 1,
-     "Depth": "Normal",
-     "Stencil": "Off",
-     "Stencil Value": 1,
-     "Render Order": 0,
-     "Cast Shadow": true,
-     "Outline": true
-    },
-    {
-     "type": "Collider",
-     "enabled": true,
-     "Shape": "Convex (from mesh)",
-     "Center": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "Size": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "Radius": 0.5,
-     "Friction": 0.5,
-     "Bounciness": 0.1,
-     "Is Trigger": false,
-     "Layer": "",
-     "Passes Through": ""
-    }
-   ],
-   "children": []
-  },
-  {
-   "id": 214,
-   "name": "Building_3",
-   "active": true,
-   "position": [
-    12.452274,
-    5.499232,
-    -13.203022,
-    -0.6857143
-   ],
-   "rotation": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
-   ],
-   "scale": [
-    10,
-    10,
-    10,
-    10
-   ],
-   "components": [
-    {
-     "type": "MeshRenderer",
-     "enabled": true,
-     "Mesh": "Building_3",
-     "Material": "",
-     "Color": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "Texture": "Building_1 2/c276f7ee-colours_1.png",
-     "Normal Map": "",
-     "Normal Strength": 1,
-     "Mapping": "Fit Object",
-     "Texture Size": 1,
-     "Texture Offset": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "Pixelated": false,
-     "Pattern": "None",
-     "Pattern Color": [
-      0.45,
-      0.45,
-      0.5,
-      1
-     ],
-     "Pattern Size": 0.5,
-     "Roughness": 0.85,
-     "Specular": 0.4,
-     "Emissive": [
-      0,
-      0,
-      0,
-      1
-     ],
-     "Emission": 0,
-     "Shader": "",
-     "Properties": [],
-     "Blend": "Opaque",
-     "Opacity": 1,
-     "Depth": "Normal",
-     "Stencil": "Off",
-     "Stencil Value": 1,
-     "Render Order": 0,
-     "Cast Shadow": true,
-     "Outline": true
-    },
-    {
-     "type": "Collider",
-     "enabled": true,
-     "Shape": "Convex (from mesh)",
-     "Center": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "Size": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "Radius": 0.5,
-     "Friction": 0.5,
-     "Bounciness": 0.1,
-     "Is Trigger": false,
-     "Layer": "",
-     "Passes Through": ""
-    },
-    {
-     "type": "Carvable",
-     "enabled": true,
-     "Hole Size": 1,
-     "Break Speed": 8,
-     "Debris": 2,
-     "Force": 3,
-     "Debris Seconds": 2,
-     "Inside": [
-      0.45,
-      0.42,
-      0.4,
-      1
-     ],
-     "Most Holes": 64
-    },
-    {
-     "type": "NetworkObject",
-     "enabled": true,
-     "Moved By": "Whoever Touches It"
-    }
-   ],
-   "children": []
-  },
-  {
-   "id": 215,
-   "name": "Building_1",
-   "active": true,
-   "position": [
-    21.473545,
-    4.8875227,
-    31.887493,
-    -0.6857143
-   ],
-   "rotation": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
-   ],
-   "scale": [
-    10,
-    10,
-    10,
-    10
-   ],
-   "components": [
-    {
-     "type": "MeshRenderer",
-     "enabled": true,
-     "Mesh": "Building_1",
-     "Material": "",
-     "Color": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "Texture": "Building_1/c276f7ee-colours_1.png",
-     "Normal Map": "",
-     "Normal Strength": 1,
-     "Mapping": "Fit Object",
-     "Texture Size": 1,
-     "Texture Offset": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "Pixelated": false,
-     "Pattern": "None",
-     "Pattern Color": [
-      0.45,
-      0.45,
-      0.5,
-      1
-     ],
-     "Pattern Size": 0.5,
-     "Roughness": 0.85,
-     "Specular": 0.4,
-     "Emissive": [
-      0,
-      0,
-      0,
-      1
-     ],
-     "Emission": 0,
-     "Shader": "",
-     "Properties": [],
-     "Blend": "Opaque",
-     "Opacity": 1,
-     "Depth": "Normal",
-     "Stencil": "Off",
-     "Stencil Value": 1,
-     "Render Order": 0,
-     "Cast Shadow": true,
-     "Outline": true
-    },
-    {
-     "type": "Collider",
-     "enabled": true,
-     "Shape": "Convex (from mesh)",
-     "Center": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "Size": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "Radius": 0.5,
-     "Friction": 0.5,
-     "Bounciness": 0.1,
-     "Is Trigger": false,
-     "Layer": "",
-     "Passes Through": ""
-    }
-   ],
-   "children": []
-  },
-  {
-   "id": 220,
-   "name": "Start Spot",
-   "active": true,
-   "position": [
-    20.299759,
-    0,
-    19.63252,
-    0
-   ],
-   "rotation": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
-   ],
-   "scale": [
-    1,
-    1,
-    1,
-    1
-   ],
-   "components": [
-    {
-     "type": "StartSpot",
-     "enabled": true,
-     "Player": "Golem_2",
-     "Seen by Others": "Where It Is",
-     "From W": -1,
-     "To W": 1
-    }
-   ],
-   "children": []
-  },
-  {
-   "id": 221,
-   "prefab": "Building_2 Breakable",
-   "part": 1,
-   "name": "Building_2 Breakable",
-   "active": true,
-   "position": [
-    0.13024974,
-    3.704189,
-    -6.9013376,
-    0
-   ],
-   "rotation": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
-   ],
-   "scale": [
-    10,
-    10,
-    10,
-    10
-   ],
-   "components": [
-    {
-     "type": "MeshRenderer",
-     "enabled": true,
-     "Mesh": "Building_2",
-     "Material": "",
-     "Color": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "Texture": "Building_2/40123c61-colours_1.png",
-     "Normal Map": "",
-     "Normal Strength": 1,
-     "Mapping": "Fit Object",
-     "Texture Size": 1,
-     "Texture Offset": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "Pixelated": false,
-     "Pattern": "None",
-     "Pattern Color": [
-      0.45,
-      0.45,
-      0.5,
-      1
-     ],
-     "Pattern Size": 0.5,
-     "Roughness": 0.85,
-     "Specular": 0.4,
-     "Emissive": [
-      0,
-      0,
-      0,
-      1
-     ],
-     "Emission": 0,
-     "Shader": "",
-     "Properties": [],
-     "Blend": "Opaque",
-     "Opacity": 1,
-     "Depth": "Normal",
-     "Stencil": "Off",
-     "Stencil Value": 1,
-     "Render Order": 0,
-     "Cast Shadow": true,
-     "Outline": true
-    },
-    {
-     "type": "Collider",
-     "enabled": true,
-     "Shape": "Convex (from mesh)",
-     "Center": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "Size": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "Radius": 0.5,
-     "Friction": 0.5,
-     "Bounciness": 0.1,
-     "Is Trigger": false,
-     "Layer": "",
-     "Passes Through": ""
-    },
-    {
-     "type": "Destructible",
-     "enabled": true,
-     "Pieces": "Building_2 Pieces",
-     "Health": 100,
-     "Break Speed": 30,
-     "Force": 4,
-     "Collider Seconds": 4,
-     "Piece Seconds": 0
-    },
-    {
-     "type": "Carvable",
-     "enabled": true,
-     "Hole Size": 1,
-     "Break Speed": 8,
-     "Debris": 1,
-     "Force": 3,
-     "Debris Seconds": 2,
-     "Inside": [
-      0.45,
-      0.42,
-      0.4,
-      1
-     ],
-     "Most Holes": 64
-    },
-    {
-     "type": "NetworkObject",
-     "enabled": true,
-     "Moved By": "Whoever Touches It"
-    }
-   ],
-   "children": [],
-   "changed": [
-    "scale",
-    "Destructible/Break Speed",
-    "+Carvable",
-    "+NetworkObject"
-   ],
-   "without": []
-  },
-  {
-   "id": 222,
-   "prefab": "Building_2 Breakable",
-   "part": 1,
-   "name": "Building_2 Breakable",
-   "active": true,
-   "position": [
-    -10.731325,
-    3.704189,
-    -4.6719103,
-    0
-   ],
-   "rotation": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
-   ],
-   "scale": [
-    10,
-    10,
-    10,
-    10
-   ],
-   "components": [
-    {
-     "type": "MeshRenderer",
-     "enabled": true,
-     "Mesh": "Building_2",
-     "Material": "",
-     "Color": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "Texture": "Building_2/40123c61-colours_1.png",
-     "Normal Map": "",
-     "Normal Strength": 1,
-     "Mapping": "Fit Object",
-     "Texture Size": 1,
-     "Texture Offset": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "Pixelated": false,
-     "Pattern": "None",
-     "Pattern Color": [
-      0.45,
-      0.45,
-      0.5,
-      1
-     ],
-     "Pattern Size": 0.5,
-     "Roughness": 0.85,
-     "Specular": 0.4,
-     "Emissive": [
-      0,
-      0,
-      0,
-      1
-     ],
-     "Emission": 0,
-     "Shader": "",
-     "Properties": [],
-     "Blend": "Opaque",
-     "Opacity": 1,
-     "Depth": "Normal",
-     "Stencil": "Off",
-     "Stencil Value": 1,
-     "Render Order": 0,
-     "Cast Shadow": true,
-     "Outline": true
-    },
-    {
-     "type": "Collider",
-     "enabled": true,
-     "Shape": "Convex (from mesh)",
-     "Center": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "Size": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "Radius": 0.5,
-     "Friction": 0.5,
-     "Bounciness": 0.1,
-     "Is Trigger": false,
-     "Layer": "",
-     "Passes Through": ""
-    },
-    {
-     "type": "Destructible",
-     "enabled": true,
-     "Pieces": "Building_2 Pieces",
-     "Health": 100,
-     "Break Speed": 30,
-     "Force": 4,
-     "Collider Seconds": 4,
-     "Piece Seconds": 0
-    },
-    {
-     "type": "Carvable",
-     "enabled": true,
-     "Hole Size": 1,
-     "Break Speed": 8,
-     "Debris": 1,
-     "Force": 3,
-     "Debris Seconds": 2,
-     "Inside": [
-      0.45,
-      0.42,
-      0.4,
-      1
-     ],
-     "Most Holes": 64
-    },
-    {
-     "type": "NetworkObject",
-     "enabled": true,
-     "Moved By": "Whoever Touches It"
-    }
-   ],
-   "children": [],
-   "changed": [
-    "scale",
-    "Destructible/Break Speed",
-    "+Carvable",
-    "+NetworkObject"
-   ],
-   "without": []
-  },
-  {
-   "id": 223,
-   "prefab": "Building_2 Breakable",
-   "part": 1,
-   "name": "Building_2 Breakable",
-   "active": true,
-   "position": [
-    -8.520146,
-    3.704189,
-    -18.832756,
-    0
-   ],
-   "rotation": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
-   ],
-   "scale": [
-    10,
-    10,
-    10,
-    10
-   ],
-   "components": [
-    {
-     "type": "MeshRenderer",
-     "enabled": true,
-     "Mesh": "Building_2",
-     "Material": "",
-     "Color": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "Texture": "Building_2/40123c61-colours_1.png",
-     "Normal Map": "",
-     "Normal Strength": 1,
-     "Mapping": "Fit Object",
-     "Texture Size": 1,
-     "Texture Offset": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "Pixelated": false,
-     "Pattern": "None",
-     "Pattern Color": [
-      0.45,
-      0.45,
-      0.5,
-      1
-     ],
-     "Pattern Size": 0.5,
-     "Roughness": 0.85,
-     "Specular": 0.4,
-     "Emissive": [
-      0,
-      0,
-      0,
-      1
-     ],
-     "Emission": 0,
-     "Shader": "",
-     "Properties": [],
-     "Blend": "Opaque",
-     "Opacity": 1,
-     "Depth": "Normal",
-     "Stencil": "Off",
-     "Stencil Value": 1,
-     "Render Order": 0,
-     "Cast Shadow": true,
-     "Outline": true
-    },
-    {
-     "type": "Collider",
-     "enabled": true,
-     "Shape": "Convex (from mesh)",
-     "Center": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "Size": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "Radius": 0.5,
-     "Friction": 0.5,
-     "Bounciness": 0.1,
-     "Is Trigger": false,
-     "Layer": "",
-     "Passes Through": ""
-    },
-    {
-     "type": "Destructible",
-     "enabled": true,
-     "Pieces": "Building_2 Pieces",
-     "Health": 100,
-     "Break Speed": 30,
-     "Force": 4,
-     "Collider Seconds": 4,
-     "Piece Seconds": 0
-    },
-    {
-     "type": "Carvable",
-     "enabled": true,
-     "Hole Size": 1,
-     "Break Speed": 8,
-     "Debris": 1,
-     "Force": 3,
-     "Debris Seconds": 2,
-     "Inside": [
-      0.45,
-      0.42,
-      0.4,
-      1
-     ],
-     "Most Holes": 64
-    },
-    {
-     "type": "NetworkObject",
-     "enabled": true,
-     "Moved By": "Whoever Touches It"
-    }
-   ],
-   "children": [],
-   "changed": [
-    "scale",
-    "Destructible/Break Speed",
-    "+Carvable",
-    "+NetworkObject"
-   ],
-   "without": []
-  },
-  {
-   "id": 224,
-   "prefab": "Building_2 Breakable",
-   "part": 1,
-   "name": "Building_2 Breakable",
-   "active": true,
-   "position": [
-    0.36680317,
-    3.704189,
-    -18.832756,
-    0
-   ],
-   "rotation": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
-   ],
-   "scale": [
-    10,
-    10,
-    10,
-    10
-   ],
-   "components": [
-    {
-     "type": "MeshRenderer",
-     "enabled": true,
-     "Mesh": "Building_2",
-     "Material": "",
-     "Color": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "Texture": "Building_2/40123c61-colours_1.png",
-     "Normal Map": "",
-     "Normal Strength": 1,
-     "Mapping": "Fit Object",
-     "Texture Size": 1,
-     "Texture Offset": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "Pixelated": false,
-     "Pattern": "None",
-     "Pattern Color": [
-      0.45,
-      0.45,
-      0.5,
-      1
-     ],
-     "Pattern Size": 0.5,
-     "Roughness": 0.85,
-     "Specular": 0.4,
-     "Emissive": [
-      0,
-      0,
-      0,
-      1
-     ],
-     "Emission": 0,
-     "Shader": "",
-     "Properties": [],
-     "Blend": "Opaque",
-     "Opacity": 1,
-     "Depth": "Normal",
-     "Stencil": "Off",
-     "Stencil Value": 1,
-     "Render Order": 0,
-     "Cast Shadow": true,
-     "Outline": true
-    },
-    {
-     "type": "Collider",
-     "enabled": true,
-     "Shape": "Convex (from mesh)",
-     "Center": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "Size": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "Radius": 0.5,
-     "Friction": 0.5,
-     "Bounciness": 0.1,
-     "Is Trigger": false,
-     "Layer": "",
-     "Passes Through": ""
-    },
-    {
-     "type": "Destructible",
-     "enabled": true,
-     "Pieces": "Building_2 Pieces",
-     "Health": 100,
-     "Break Speed": 30,
-     "Force": 4,
-     "Collider Seconds": 4,
-     "Piece Seconds": 0
-    },
-    {
-     "type": "Carvable",
-     "enabled": true,
-     "Hole Size": 1,
-     "Break Speed": 8,
-     "Debris": 1,
-     "Force": 3,
-     "Debris Seconds": 2,
-     "Inside": [
-      0.45,
-      0.42,
-      0.4,
-      1
-     ],
-     "Most Holes": 64
-    },
-    {
-     "type": "NetworkObject",
-     "enabled": true,
-     "Moved By": "Whoever Touches It"
-    }
-   ],
-   "children": [],
-   "changed": [
-    "scale",
-    "Destructible/Break Speed",
-    "+Carvable",
-    "+NetworkObject"
-   ],
-   "without": []
-  },
-  {
-   "id": 225,
-   "prefab": "Shotgun",
-   "part": 1,
-   "name": "Shotgun",
-   "active": true,
-   "position": [
-    -4.5,
-    0,
-    -8.927812,
-    0
-   ],
-   "rotation": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
-   ],
-   "scale": [
-    1,
-    1,
-    1,
-    1
-   ],
-   "components": [
-    {
-     "type": "Weapon",
-     "enabled": true,
-     "Damage": 8,
-     "Building Damage": 2.5,
-     "Shots Per Second": 1.2,
-     "Automatic": false,
-     "Pellets": 8,
-     "Spread": 4,
-     "Range": 70,
-     "Hole Size": 3,
-     "Kick": 0.5,
-     "Two Handed": true,
-     "Front Hand": 0.27,
-     "Raise Time": 0.08,
-     "Hold Time": 0.6,
-     "Particle": "Sparks"
-    },
-    {
-     "type": "PickUpWeapon",
-     "enabled": true
-    },
-    {
-     "type": "Collider",
-     "enabled": true,
-     "Shape": "Hyperbox",
-     "Center": [
-      0,
-      0.06,
-      0.12,
-      0
-     ],
-     "Size": [
-      0.05,
-      0.2,
-      1,
-      1
-     ],
-     "Radius": 0.5,
-     "Friction": 0.5,
-     "Bounciness": 0.1,
-     "Is Trigger": true,
-     "Layer": "",
-     "Passes Through": ""
-    },
-    {
-     "type": "Shoot",
-     "enabled": true
-    }
-   ],
-   "children": [
-    {
-     "id": 226,
-     "part": 2,
-     "name": "Grip",
-     "active": true,
-     "position": [
-      0,
-      0.015,
-      -0.03,
-      0
-     ],
-     "rotation": [
-      0,
-      0,
-      -35,
-      0,
-      0,
-      0
-     ],
-     "scale": [
-      0.045,
-      0.11,
-      0.055,
-      0.3
-     ],
-     "components": [
-      {
-       "type": "MeshRenderer",
-       "enabled": true,
-       "Mesh": "Tesseract",
-       "Material": "",
-       "Color": [
-        0.32,
-        0.17,
-        0.08,
-        1
-       ],
-       "Texture": "",
-       "Normal Map": "",
-       "Normal Strength": 1,
-       "Mapping": "Fit Object",
-       "Texture Size": 1,
-       "Texture Offset": [
-        0,
-        0,
-        0,
-        0
-       ],
-       "Pixelated": false,
-       "Pattern": "None",
-       "Pattern Color": [
-        0.45,
-        0.45,
-        0.5,
-        1
-       ],
-       "Pattern Size": 0.5,
-       "Roughness": 0.35,
-       "Specular": 0.8,
-       "Emissive": [
-        0,
-        0,
-        0,
-        1
-       ],
-       "Emission": 0,
-       "Shader": "",
-       "Properties": [],
-       "Blend": "Opaque",
-       "Opacity": 1,
-       "Depth": "Normal",
-       "Stencil": "Off",
-       "Stencil Value": 1,
-       "Render Order": 0,
-       "Cast Shadow": true,
-       "Outline": true
-      }
-     ],
-     "children": [],
-     "changed": []
-    },
-    {
-     "id": 227,
-     "part": 3,
-     "name": "Body",
-     "active": true,
-     "position": [
-      0,
-      0.095,
-      0.05,
-      0
-     ],
-     "rotation": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     "scale": [
-      0.07,
-      0.095,
-      0.24,
-      0.3
-     ],
-     "components": [
-      {
-       "type": "MeshRenderer",
-       "enabled": true,
-       "Mesh": "Tesseract",
-       "Material": "",
-       "Color": [
-        0.16,
-        0.18,
-        0.22,
-        1
-       ],
-       "Texture": "",
-       "Normal Map": "",
-       "Normal Strength": 1,
-       "Mapping": "Fit Object",
-       "Texture Size": 1,
-       "Texture Offset": [
-        0,
-        0,
-        0,
-        0
-       ],
-       "Pixelated": false,
-       "Pattern": "None",
-       "Pattern Color": [
-        0.45,
-        0.45,
-        0.5,
-        1
-       ],
-       "Pattern Size": 0.5,
-       "Roughness": 0.35,
-       "Specular": 0.8,
-       "Emissive": [
-        0,
-        0,
-        0,
-        1
-       ],
-       "Emission": 0,
-       "Shader": "",
-       "Properties": [],
-       "Blend": "Opaque",
-       "Opacity": 1,
-       "Depth": "Normal",
-       "Stencil": "Off",
-       "Stencil Value": 1,
-       "Render Order": 0,
-       "Cast Shadow": true,
-       "Outline": true
-      }
-     ],
-     "children": [],
-     "changed": []
-    },
-    {
-     "id": 228,
-     "part": 4,
-     "name": "Barrel",
-     "active": true,
-     "position": [
-      0,
-      0.12,
-      0.37,
-      0
-     ],
-     "rotation": [
-      0,
-      0,
-      90,
-      0,
-      0,
-      0
-     ],
-     "scale": [
-      0.045,
-      0.42,
-      0.045,
-      0.3
-     ],
-     "components": [
-      {
-       "type": "MeshRenderer",
-       "enabled": true,
-       "Mesh": "Cubinder",
-       "Material": "",
-       "Color": [
-        0.07,
-        0.08,
-        0.1,
-        1
-       ],
-       "Texture": "",
-       "Normal Map": "",
-       "Normal Strength": 1,
-       "Mapping": "Fit Object",
-       "Texture Size": 1,
-       "Texture Offset": [
-        0,
-        0,
-        0,
-        0
-       ],
-       "Pixelated": false,
-       "Pattern": "None",
-       "Pattern Color": [
-        0.45,
-        0.45,
-        0.5,
-        1
-       ],
-       "Pattern Size": 0.5,
-       "Roughness": 0.35,
-       "Specular": 0.8,
-       "Emissive": [
-        0,
-        0,
-        0,
-        1
-       ],
-       "Emission": 0,
-       "Shader": "",
-       "Properties": [],
-       "Blend": "Opaque",
-       "Opacity": 1,
-       "Depth": "Normal",
-       "Stencil": "Off",
-       "Stencil Value": 1,
-       "Render Order": 0,
-       "Cast Shadow": true,
-       "Outline": true
-      }
-     ],
-     "children": [],
-     "changed": []
-    },
-    {
-     "id": 229,
-     "part": 5,
-     "name": "Tube",
-     "active": true,
-     "position": [
-      0,
-      0.075,
-      0.33,
-      0
-     ],
-     "rotation": [
-      0,
-      0,
-      90,
-      0,
-      0,
-      0
-     ],
-     "scale": [
-      0.04,
-      0.34,
-      0.04,
-      0.3
-     ],
-     "components": [
-      {
-       "type": "MeshRenderer",
-       "enabled": true,
-       "Mesh": "Cubinder",
-       "Material": "",
-       "Color": [
-        0.16,
-        0.18,
-        0.22,
-        1
-       ],
-       "Texture": "",
-       "Normal Map": "",
-       "Normal Strength": 1,
-       "Mapping": "Fit Object",
-       "Texture Size": 1,
-       "Texture Offset": [
-        0,
-        0,
-        0,
-        0
-       ],
-       "Pixelated": false,
-       "Pattern": "None",
-       "Pattern Color": [
-        0.45,
-        0.45,
-        0.5,
-        1
-       ],
-       "Pattern Size": 0.5,
-       "Roughness": 0.35,
-       "Specular": 0.8,
-       "Emissive": [
-        0,
-        0,
-        0,
-        1
-       ],
-       "Emission": 0,
-       "Shader": "",
-       "Properties": [],
-       "Blend": "Opaque",
-       "Opacity": 1,
-       "Depth": "Normal",
-       "Stencil": "Off",
-       "Stencil Value": 1,
-       "Render Order": 0,
-       "Cast Shadow": true,
-       "Outline": true
-      }
-     ],
-     "children": [],
-     "changed": []
-    },
-    {
-     "id": 230,
-     "part": 6,
-     "name": "Pump",
-     "active": true,
-     "position": [
-      0,
-      0.072,
-      0.28,
-      0
-     ],
-     "rotation": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     "scale": [
-      0.07,
-      0.06,
-      0.15,
-      0.3
-     ],
-     "components": [
-      {
-       "type": "MeshRenderer",
-       "enabled": true,
-       "Mesh": "Tesseract",
-       "Material": "",
-       "Color": [
-        0.32,
-        0.17,
-        0.08,
-        1
-       ],
-       "Texture": "",
-       "Normal Map": "",
-       "Normal Strength": 1,
-       "Mapping": "Fit Object",
-       "Texture Size": 1,
-       "Texture Offset": [
-        0,
-        0,
-        0,
-        0
-       ],
-       "Pixelated": false,
-       "Pattern": "None",
-       "Pattern Color": [
-        0.45,
-        0.45,
-        0.5,
-        1
-       ],
-       "Pattern Size": 0.5,
-       "Roughness": 0.35,
-       "Specular": 0.8,
-       "Emissive": [
-        0,
-        0,
-        0,
-        1
-       ],
-       "Emission": 0,
-       "Shader": "",
-       "Properties": [],
-       "Blend": "Opaque",
-       "Opacity": 1,
-       "Depth": "Normal",
-       "Stencil": "Off",
-       "Stencil Value": 1,
-       "Render Order": 0,
-       "Cast Shadow": true,
-       "Outline": true
-      }
-     ],
-     "children": [],
-     "changed": []
-    },
-    {
-     "id": 231,
-     "part": 7,
-     "name": "Stock",
-     "active": true,
-     "position": [
-      0,
-      0.055,
-      -0.15,
-      0
-     ],
-     "rotation": [
-      0,
-      0,
-      -14,
-      0,
-      0,
-      0
-     ],
-     "scale": [
-      0.045,
-      0.08,
-      0.2,
-      0.3
-     ],
-     "components": [
-      {
-       "type": "MeshRenderer",
-       "enabled": true,
-       "Mesh": "Tesseract",
-       "Material": "",
-       "Color": [
-        0.32,
-        0.17,
-        0.08,
-        1
-       ],
-       "Texture": "",
-       "Normal Map": "",
-       "Normal Strength": 1,
-       "Mapping": "Fit Object",
-       "Texture Size": 1,
-       "Texture Offset": [
-        0,
-        0,
-        0,
-        0
-       ],
-       "Pixelated": false,
-       "Pattern": "None",
-       "Pattern Color": [
-        0.45,
-        0.45,
-        0.5,
-        1
-       ],
-       "Pattern Size": 0.5,
-       "Roughness": 0.35,
-       "Specular": 0.8,
-       "Emissive": [
-        0,
-        0,
-        0,
-        1
-       ],
-       "Emission": 0,
-       "Shader": "",
-       "Properties": [],
-       "Blend": "Opaque",
-       "Opacity": 1,
-       "Depth": "Normal",
-       "Stencil": "Off",
-       "Stencil Value": 1,
-       "Render Order": 0,
-       "Cast Shadow": true,
-       "Outline": true
-      }
-     ],
-     "children": [],
-     "changed": []
-    },
-    {
-     "id": 232,
-     "part": 8,
-     "name": "Stock End",
-     "active": true,
-     "position": [
-      0,
-      0.03,
-      -0.25,
-      0
-     ],
-     "rotation": [
-      0,
-      0,
-      -14,
-      0,
-      0,
-      0
-     ],
-     "scale": [
-      0.05,
-      0.12,
-      0.025,
-      0.3
-     ],
-     "components": [
-      {
-       "type": "MeshRenderer",
-       "enabled": true,
-       "Mesh": "Tesseract",
-       "Material": "",
-       "Color": [
-        0.07,
-        0.08,
-        0.1,
-        1
-       ],
-       "Texture": "",
-       "Normal Map": "",
-       "Normal Strength": 1,
-       "Mapping": "Fit Object",
-       "Texture Size": 1,
-       "Texture Offset": [
-        0,
-        0,
-        0,
-        0
-       ],
-       "Pixelated": false,
-       "Pattern": "None",
-       "Pattern Color": [
-        0.45,
-        0.45,
-        0.5,
-        1
-       ],
-       "Pattern Size": 0.5,
-       "Roughness": 0.35,
-       "Specular": 0.8,
-       "Emissive": [
-        0,
-        0,
-        0,
-        1
-       ],
-       "Emission": 0,
-       "Shader": "",
-       "Properties": [],
-       "Blend": "Opaque",
-       "Opacity": 1,
-       "Depth": "Normal",
-       "Stencil": "Off",
-       "Stencil Value": 1,
-       "Render Order": 0,
-       "Cast Shadow": true,
-       "Outline": true
-      }
-     ],
-     "children": [],
-     "changed": []
-    },
-    {
-     "id": 233,
-     "part": 9,
-     "name": "Shells",
-     "active": true,
-     "position": [
-      0.042,
-      0.1,
-      0.05,
-      0
-     ],
-     "rotation": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     "scale": [
-      0.015,
-      0.05,
-      0.13,
-      0.3
-     ],
-     "components": [
-      {
-       "type": "MeshRenderer",
-       "enabled": true,
-       "Mesh": "Tesseract",
-       "Material": "",
-       "Color": [
-        1,
-        0.25,
-        0.15,
-        1
-       ],
-       "Texture": "",
-       "Normal Map": "",
-       "Normal Strength": 1,
-       "Mapping": "Fit Object",
-       "Texture Size": 1,
-       "Texture Offset": [
-        0,
-        0,
-        0,
-        0
-       ],
-       "Pixelated": false,
-       "Pattern": "None",
-       "Pattern Color": [
-        0.45,
-        0.45,
-        0.5,
-        1
-       ],
-       "Pattern Size": 0.5,
-       "Roughness": 0.35,
-       "Specular": 0.8,
-       "Emissive": [
-        1,
-        0.25,
-        0.15,
-        1
-       ],
-       "Emission": 0.5,
-       "Shader": "",
-       "Properties": [],
-       "Blend": "Opaque",
-       "Opacity": 1,
-       "Depth": "Normal",
-       "Stencil": "Off",
-       "Stencil Value": 1,
-       "Render Order": 0,
-       "Cast Shadow": true,
-       "Outline": true
-      }
-     ],
-     "children": [],
-     "changed": []
-    },
-    {
-     "id": 234,
-     "part": 10,
-     "name": "Sight",
-     "active": true,
-     "position": [
-      0,
-      0.148,
-      0.56,
-      0
-     ],
-     "rotation": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     "scale": [
-      0.012,
-      0.014,
-      0.02,
-      0.3
-     ],
-     "components": [
-      {
-       "type": "MeshRenderer",
-       "enabled": true,
-       "Mesh": "Tesseract",
-       "Material": "",
-       "Color": [
-        1,
-        0.25,
-        0.15,
-        1
-       ],
-       "Texture": "",
-       "Normal Map": "",
-       "Normal Strength": 1,
-       "Mapping": "Fit Object",
-       "Texture Size": 1,
-       "Texture Offset": [
-        0,
-        0,
-        0,
-        0
-       ],
-       "Pixelated": false,
-       "Pattern": "None",
-       "Pattern Color": [
-        0.45,
-        0.45,
-        0.5,
-        1
-       ],
-       "Pattern Size": 0.5,
-       "Roughness": 0.35,
-       "Specular": 0.8,
-       "Emissive": [
-        1,
-        0.25,
-        0.15,
-        1
-       ],
-       "Emission": 1.5,
-       "Shader": "",
-       "Properties": [],
-       "Blend": "Opaque",
-       "Opacity": 1,
-       "Depth": "Normal",
-       "Stencil": "Off",
-       "Stencil Value": 1,
-       "Render Order": 0,
-       "Cast Shadow": true,
-       "Outline": true
-      }
-     ],
-     "children": [],
-     "changed": []
-    }
-   ],
-   "changed": [
-    "Weapon/Raise Time",
-    "Weapon/Hold Time",
-    "Weapon/Particle",
-    "+PickUpWeapon",
-    "+Collider",
-    "+Shoot"
-   ],
-   "without": []
-  },
-  {
-   "id": 235,
-   "name": "Endless Space",
-   "active": true,
-   "position": [
-    -9,
-    0,
-    7,
-    0
-   ],
-   "rotation": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
-   ],
-   "scale": [
-    1,
-    1,
-    1,
-    1
-   ],
-   "components": [
-    {
-     "type": "EndlessSpace",
-     "enabled": true,
-     "Size": [
-      80,
-      0,
-      72,
-      0
-     ],
-     "View Distance": 100.0
-    }
-   ],
-   "children": [
-    {
-     "id": 236,
-     "name": "Barrier X",
-     "active": true,
-     "position": [
-      40.0,
-      4,
-      0,
-      0
-     ],
-     "rotation": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     "scale": [
-      0.02,
-      8,
-      72,
-      200
-     ],
-     "components": [
-      {
-       "type": "MeshRenderer",
-       "enabled": true,
-       "Mesh": "Tesseract",
-       "Material": "",
-       "Color": [
-        0.35,
-        0.8,
-        1,
-        1
-       ],
-       "Texture": "",
-       "Normal Map": "",
-       "Normal Strength": 1,
-       "Mapping": "Fit Object",
-       "Texture Size": 1,
-       "Texture Offset": [
-        0,
-        0,
-        0,
-        0
-       ],
-       "Pixelated": false,
-       "Pattern": "None",
-       "Pattern Color": [
-        0.45,
-        0.45,
-        0.5,
-        1
-       ],
-       "Pattern Size": 0.5,
-       "Roughness": 0.5,
-       "Specular": 0.4,
-       "Emissive": [
-        0.3,
-        0.8,
-        1,
-        1
-       ],
-       "Emission": 0.5,
-       "Shader": "",
-       "Properties": [],
-       "Blend": "Transparent",
-       "Opacity": 0.1,
-       "Depth": "Normal",
-       "Stencil": "Off",
-       "Stencil Value": 1,
-       "Render Order": 0,
-       "Cast Shadow": false,
-       "Outline": false
-      }
-     ],
-     "children": []
-    },
-    {
-     "id": 237,
-     "name": "Barrier Z",
-     "active": true,
-     "position": [
-      0,
-      4,
-      36.0,
-      0
-     ],
-     "rotation": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     "scale": [
-      80,
-      8,
-      0.02,
-      200
-     ],
-     "components": [
-      {
-       "type": "MeshRenderer",
-       "enabled": true,
-       "Mesh": "Tesseract",
-       "Material": "",
-       "Color": [
-        0.35,
-        0.8,
-        1,
-        1
-       ],
-       "Texture": "",
-       "Normal Map": "",
-       "Normal Strength": 1,
-       "Mapping": "Fit Object",
-       "Texture Size": 1,
-       "Texture Offset": [
-        0,
-        0,
-        0,
-        0
-       ],
-       "Pixelated": false,
-       "Pattern": "None",
-       "Pattern Color": [
-        0.45,
-        0.45,
-        0.5,
-        1
-       ],
-       "Pattern Size": 0.5,
-       "Roughness": 0.5,
-       "Specular": 0.4,
-       "Emissive": [
-        0.3,
-        0.8,
-        1,
-        1
-       ],
-       "Emission": 0.5,
-       "Shader": "",
-       "Properties": [],
-       "Blend": "Transparent",
-       "Opacity": 0.1,
-       "Depth": "Normal",
-       "Stencil": "Off",
-       "Stencil Value": 1,
-       "Render Order": 0,
-       "Cast Shadow": false,
-       "Outline": false
-      }
-     ],
-     "children": []
-    },
-    {
-     "id": 238,
-     "name": "Barrier X Line",
-     "active": true,
-     "position": [
-      40.0,
-      0.03,
-      0,
-      0
-     ],
-     "rotation": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     "scale": [
-      0.08,
-      0.06,
-      72,
-      200
-     ],
-     "components": [
-      {
-       "type": "MeshRenderer",
-       "enabled": true,
-       "Mesh": "Tesseract",
-       "Material": "",
-       "Color": [
-        0.35,
-        0.8,
-        1,
-        1
-       ],
-       "Texture": "",
-       "Normal Map": "",
-       "Normal Strength": 1,
-       "Mapping": "Fit Object",
-       "Texture Size": 1,
-       "Texture Offset": [
-        0,
-        0,
-        0,
-        0
-       ],
-       "Pixelated": false,
-       "Pattern": "None",
-       "Pattern Color": [
-        0.45,
-        0.45,
-        0.5,
-        1
-       ],
-       "Pattern Size": 0.5,
-       "Roughness": 0.5,
-       "Specular": 0.4,
-       "Emissive": [
-        0.3,
-        0.8,
-        1,
-        1
-       ],
-       "Emission": 1,
-       "Shader": "",
-       "Properties": [],
-       "Blend": "Opaque",
-       "Opacity": 1,
-       "Depth": "Normal",
-       "Stencil": "Off",
-       "Stencil Value": 1,
-       "Render Order": 0,
-       "Cast Shadow": false,
-       "Outline": false
-      }
-     ],
-     "children": []
-    },
-    {
-     "id": 239,
-     "name": "Barrier Z Line",
-     "active": true,
-     "position": [
-      0,
-      0.03,
-      36.0,
-      0
-     ],
-     "rotation": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     "scale": [
-      80,
-      0.06,
-      0.08,
-      200
-     ],
-     "components": [
-      {
-       "type": "MeshRenderer",
-       "enabled": true,
-       "Mesh": "Tesseract",
-       "Material": "",
-       "Color": [
-        0.35,
-        0.8,
-        1,
-        1
-       ],
-       "Texture": "",
-       "Normal Map": "",
-       "Normal Strength": 1,
-       "Mapping": "Fit Object",
-       "Texture Size": 1,
-       "Texture Offset": [
-        0,
-        0,
-        0,
-        0
-       ],
-       "Pixelated": false,
-       "Pattern": "None",
-       "Pattern Color": [
-        0.45,
-        0.45,
-        0.5,
-        1
-       ],
-       "Pattern Size": 0.5,
-       "Roughness": 0.5,
-       "Specular": 0.4,
-       "Emissive": [
-        0.3,
-        0.8,
-        1,
-        1
-       ],
-       "Emission": 1,
-       "Shader": "",
-       "Properties": [],
-       "Blend": "Opaque",
-       "Opacity": 1,
-       "Depth": "Normal",
-       "Stencil": "Off",
-       "Stencil Value": 1,
-       "Render Order": 0,
-       "Cast Shadow": false,
-       "Outline": false
-      }
-     ],
-     "children": []
-    }
-   ]
-  }
- ]
+  "lanes": [
+    [234, 232, 233, 226, 230, 231, 227, 229, 228]
+  ]
 }

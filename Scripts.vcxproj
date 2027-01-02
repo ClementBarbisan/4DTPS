@@ -37,6 +37,7 @@
     <ClCompile Include="$(Sdk)\Library.cpp"><PrecompiledHeader>Create</PrecompiledHeader></ClCompile>
     <ClCompile Include="assets\scripts\Arsenal.cpp"><ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName></ClCompile>
     <ClCompile Include="assets\scripts\CollideOther.cpp"><ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName></ClCompile>
+    <ClCompile Include="assets\scripts\Labyrinth.cpp"><ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName></ClCompile>
     <ClCompile Include="assets\scripts\PickUpWeapon.cpp"><ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName></ClCompile>
     <ClCompile Include="assets\scripts\Player.cpp"><ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName></ClCompile>
     <ClCompile Include="assets\scripts\Shoot.cpp"><ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName></ClCompile>
@@ -45,6 +46,7 @@
     <ClCompile Include="assets\scripts\Weapon.cpp"><ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName></ClCompile>
     <ClInclude Include="assets\scripts\Arsenal.h" />
     <ClInclude Include="assets\scripts\CollideOther.h" />
+    <ClInclude Include="assets\scripts\Labyrinth.h" />
     <ClInclude Include="assets\scripts\PickUpWeapon.h" />
     <ClInclude Include="assets\scripts\Player.h" />
     <ClInclude Include="assets\scripts\Shoot.h" />

@@ -66,6 +66,12 @@ Players start with 100 health. Things that break take 2.5 times the damage.
 
 Each weapon is a prefab in [assets/prefabs](assets/prefabs) with a `Weapon` component that holds these numbers. To add one, duplicate a weapon prefab, change it, and choose it in one of the six fields of `Arsenal` on the Golem_2 prefab. In a weapon prefab the grip is in the middle, the barrel points along Z and the sights are on the Y side.
 
+## Labyrinth
+
+Open the scene [Labyrinth](assets/scenes/Labyrinth.scene4d) and press Play. The `Labyrinth` script builds it from the wall, scrap, monolith and building models of the project. Every wall has a gap along W, each at another W: change W with Q / E until the wall is gone, then walk through. Whoever touches the glowing monolith in the middle first wins.
+
+To have one in another scene, add `Labyrinth` to an empty object that stands on the ground. Its fields set the number of cells, the size of the walls, how far one can go along W (`W Range`), how long the gaps are (`W Gap`) and the models. With `Seed` 0 each game has another labyrinth; any other number always gives the same one.
+
 ## Multiplayer
 
 - **In the editor:** click **1 Player** in the toolbar, choose up to four players and press Play. Click a view to control that player.
@@ -75,7 +81,7 @@ Everyone needs a game built with the same version of the editor.
 
 ## How it works
 
-The game is one scene, [TPSMulti](assets/scenes/TPSMulti.scene4d). Its two Start Spots create the players from the [Golem_2](assets/prefabs/Golem_2.prefab4d) prefab.
+The game is the scene [TPSMulti](assets/scenes/TPSMulti.scene4d). Its two Start Spots create the players from the [Golem_2](assets/prefabs/Golem_2.prefab4d) prefab.
 
 The scripts are in [assets/scripts](assets/scripts):
 
@@ -87,6 +93,7 @@ The scripts are in [assets/scripts](assets/scripts):
 | `Shoot` | Fires the weapon in the hand: rays from the camera to the crosshair, sparks where they hit, damage to players and walls. |
 | `ShootAnimation` | Lifts the weapon towards the target and kicks it back, for your own golem and for the other players. Rifles are held with both hands. |
 | `ShootScript` | An alternative weapon that launches `Bullet` prefabs. Used by the Golem_1 and Mannequin prefabs. |
+| `Labyrinth` | Builds a labyrinth when the game starts. All machines build the same one from a shared seed. |
 | `CollideOther` | On `Bullet`: spins it, and takes 10 health from a player it touches. |
 
 Scripts run only on the machine of the player they belong to. To hurt somebody else, a script sends a `hurt` message to that player's machine. Shots are announced to everyone with a `shot` message, so that all machines show the animation, and which weapon each player holds is a shared value.

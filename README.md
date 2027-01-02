@@ -70,6 +70,9 @@ Each weapon is a prefab in [assets/prefabs](assets/prefabs) with a `Weapon` comp
 
 Open the scene [Labyrinth](assets/scenes/Labyrinth.scene4d) and press Play. The `Labyrinth` script builds it from the wall, scrap, monolith and building models of the project. Every wall has a gap along W, each at another W: change W with Q / E until the wall is gone, then walk through. Whoever touches the glowing monolith in the middle first wins.
 
+- **Weapons** float above the orange lights. Each is at its own W, which is shown when you come near. Touch one to hold it instead of your weapon; it is then gone for everyone. `Weapons` sets how many there are, `Weapon 1` to `6` which prefabs.
+- **Carvable buildings** stand in yards of 2 x 2 cells, each around another W: change W until one is gone, then walk through its place. Shots make holes in them, and every player sees the same holes. `Carvable Buildings` sets how many there are at most, `Building W Size` how long they are along W, `Carvable 1` to `3` which models.
+
 To have one in another scene, add `Labyrinth` to an empty object that stands on the ground. Its fields set the number of cells, the size of the walls, how far one can go along W (`W Range`), how long the gaps are (`W Gap`) and the models. With `Seed` 0 each game has another labyrinth; any other number always gives the same one.
 
 ## Multiplayer

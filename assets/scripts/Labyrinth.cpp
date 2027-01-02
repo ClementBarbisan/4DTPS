@@ -25,6 +25,10 @@ void Labyrinth::Reflect(Visitor& v) {
     for (int i = 0; i < kProps; i++) v.MeshRef(propNames[i], props[i]);
     for (int i = 0; i < kLandmarks; i++) v.MeshRef(landmarkNames[i], landmarks[i]);
     v.MeshRef("Goal", goal);
+    static const char* buildingNames[kBuildings] = { "Carvable 1", "Carvable 2", "Carvable 3" };
+    v.Int("Carvable Buildings", buildingCount, 0, 30);
+    v.Float("Building W Size", buildingSize, 0.1f, 0.5f, 100);
+    for (int i = 0; i < kBuildings; i++) v.MeshRef(buildingNames[i], buildings[i]);
     static const char* weaponNames[kWeapons] = { "Weapon 1", "Weapon 2", "Weapon 3", "Weapon 4", "Weapon 5", "Weapon 6" };
     v.Int("Weapons", weaponCount, 0, 100);
     for (int i = 0; i < kWeapons; i++) v.PrefabRef(weaponNames[i], weapons[i]);
@@ -64,6 +68,51 @@ void Labyrinth::Dig() {
     }
     for (int z = 0; z < rows; z++) for (int x = 0; x < columns; x++) for (int side = 0; side < 4; side += 2)
         if (bool* door = Door(x, z, side)) if (Chance(1000) < (int)(loops * 1000)) *door = true;
+}
+
+bool Labyrinth::IsFree(int x, int z) const {
+    const bool corner = (x == 0 || x == columns - 1) && (z == 0 || z == rows - 1);
+    return !corner && !(x == columns / 2 && z == rows / 2) && !cells[z * columns + x].yard;
+}
+
+// Takes away the walls between 2 x 2 cells, as often as there are buildings and room for them.
+void Labyrinth::OpenYards() {
+    yards.clear();
+    std::vector<std::string> models;
+    for (auto& b : buildings) if (!b.empty()) models.push_back(b);
+    std::vector<std::pair<int, int>> places;
+    for (int z = 0; z + 1 < rows; z++) for (int x = 0; x + 1 < columns; x++) places.push_back({ x, z });
+    for (int i = (int)places.size() - 1; i > 0; i--) std::swap(places[i], places[Chance(i + 1)]);
+    for (auto [x, z] : places) {
+        if ((int)yards.size() >= buildingCount || models.empty()) break;
+        if (!IsFree(x, z) || !IsFree(x + 1, z) || !IsFree(x, z + 1) || !IsFree(x + 1, z + 1)) continue;
+        At(x, z).right = At(x, z + 1).right = At(x, z).front = At(x + 1, z).front = true;
+        At(x, z).yard = At(x + 1, z).yard = At(x, z + 1).yard = At(x + 1, z + 1).yard = true;
+        // It always leaves enough of W free to get past, and one after the other they are on both sides of W 0
+        const float length = std::clamp(buildingSize * Between(0.8f, 1.2f), 0.5f, range * 2 - gap), most = range - length * 0.4f;
+        const float w = std::max(most, 0.0f) * Between(0.15f, 1) * (yards.size() % 2 ? -1.0f : 1.0f);
+        const Vec4 middle = (Middle(x, z) + Middle(x + 1, z + 1)) * 0.5f + Vec4(0, 0, 0, w);
+        yards.push_back({ middle, models[yards.size() % models.size()], 90.0f * Chance(4), length });
+    }
+}
+
+void Labyrinth::PlaceBuildings(Scene& scene) {
+    for (uint64_t id : standing) if (GameObject* old = scene.Find(id)) scene.Destroy(*old);
+    standing.clear();
+    if (!Net::IsHost(scene)) return;
+    for (auto& yard : yards) {
+        const Mesh4D* mesh = GetMesh(yard.model);
+        if (!mesh) { LOG_WARN("Labyrinth: there is no model '%s'", yard.model.c_str()); continue; }
+        const Vec4 half = mesh->halfExtent;
+        const float size = cell * 1.05f / std::max({ half.x * 2, half.z * 2, 0.001f });         // leaves a way around it
+        GameObject* o = Place(scene, yard.model, yard.middle - Vec4(0, 0.1f, 0, 0), Vec4(std::max(half.x, half.z) * 2 * size, half.y * 2 * size, std::min(half.x, half.z) * 2 * size, yard.length), yard.turn, true);
+        if (!o) continue;
+        o->name = "Carvable " + yard.model;
+        o->SetParent(nullptr);                      // what is shared has to be on its own
+        auto* holes = o->Add<Carvable>();
+        holes->debris = 2; holes->debrisSeconds = 3;
+        standing.push_back(o->id);
+    }
 }
 
 // Most models get thinner towards their ends along W, and thin parts end sooner. This is the same model, but it stays as it is along W up to its very ends,
@@ -112,6 +161,8 @@ void Labyrinth::Build(Scene& scene) {
     columns = std::clamp(columns, 2, 20); rows = std::clamp(rows, 2, 20); range = std::max(range, 1.0f); gap = std::clamp(gap, 0.7f, range * 1.5f);
     chance.seed((uint32_t)built);
     Dig();
+    OpenYards();
+    PlaceBuildings(scene);
 
     std::vector<std::string> wallModels, propModels;
     for (auto& w : walls) if (!w.empty()) wallModels.push_back(w);
@@ -147,8 +198,7 @@ void Labyrinth::Build(Scene& scene) {
     for (int z = 0; z < rows && !propModels.empty(); z++) for (int x = 0; x < columns; x++) {
         int open = 0;
         for (int i = 0; i < 4; i++) if (const bool* door = Door(x, z, i); door && *door) open++;
-        const bool corner = (x == 0 || x == columns - 1) && (z == 0 || z == rows - 1);
-        if (open != 1 || corner || (x == gx && z == gz)) continue;
+        if (open != 1 || !IsFree(x, z)) continue;
         const Vec4 aside(Chance(2) ? 1.0f : -1.0f, 0, Chance(2) ? 1.0f : -1.0f, 0);
         const std::string& model = propModels[Chance((int)propModels.size())];
         const Mesh4D* mesh = GetMesh(model);
@@ -169,18 +219,17 @@ void Labyrinth::Build(Scene& scene) {
     if (GameObject* g = Place(scene, goal, goalAt, Vec4(cell * 0.25f, height * 0.9f, cell * 0.25f, range), 0, true))
         if (auto* look = g->Get<MeshRenderer>()) { look->emissive = Vec4(1, 0.75f, 0.25f, 1); look->emission = 0.35f; }
     PlaceWeapons(scene);
-    LOG_INFO("Labyrinth %d: %d x %d cells, %d weapons", built, columns, rows, (int)pickups.size());
+    LOG_INFO("Labyrinth %d: %d x %d cells, %d weapons, %d carvable buildings", built, columns, rows, (int)pickups.size(), (int)yards.size());
 }
 
-// Weapons in the middle of cells, each in another one, but not where players begin or the goal is. The light below is there at every W, the weapon only at its own.
+// Weapons in the middle of cells, each in another free one. The light below is there at every W, the weapon only at its own.
 void Labyrinth::PlaceWeapons(Scene& scene) {
     pickups.clear();
     std::vector<Prefab> kinds;
     for (auto& w : weapons) if (w) kinds.push_back(w);
     std::vector<Vec4> places;
     for (int z = 0; z < rows; z++) for (int x = 0; x < columns; x++) {
-        const bool corner = (x == 0 || x == columns - 1) && (z == 0 || z == rows - 1);
-        if (!corner && !(x == columns / 2 && z == rows / 2)) places.push_back(Middle(x, z));
+        if (IsFree(x, z)) places.push_back(Middle(x, z));
     }
     for (int i = (int)places.size() - 1; i > 0; i--) std::swap(places[i], places[Chance(i + 1)]);
     for (int i = 0; i < weaponCount && i < (int)places.size() && !kinds.empty(); i++) {
@@ -248,6 +297,7 @@ void Labyrinth::Update(Scene& scene, float dt) {
     const int wanted = (int)Net::Get(scene, kSeed).FloatOr(0);
     if (wanted < 1) return;                         // the host has not told it yet
     if (wanted != built) { built = wanted; placed = 0; Build(scene); }
+    if (scene.net && Net::IsHost(scene)) for (uint64_t id : standing) if (GameObject* o = scene.Find(id)) Net::Share(scene, *o);       // once for each; also when others come in later
     GameObject* player = Net::LocalPlayer(scene);
     WatchWeapons(scene, player, dt);
     if (!player) return;

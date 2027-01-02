@@ -176,8 +176,8 @@
         {
           "type": "Labyrinth",
           "enabled": true,
-          "Columns": 8,
-          "Rows": 8,
+          "Columns": 10,
+          "Rows": 10,
           "Seed": 0,
           "Cell Size": 5,
           "Wall Height": 5,
@@ -195,9 +195,6 @@
           "Prop 4": "Rumble_1",
           "Prop 5": "Rumble_2",
           "Prop 6": "Monolith_3-textured",
-          "Landmark 1": "Building_1",
-          "Landmark 2": "Building_2",
-          "Landmark 3": "Building_3",
           "Goal": "Monolith_2-textured",
           "Carvable Buildings": 8,
           "Building W Size": 3.5,
@@ -226,7 +223,7 @@
         {
           "type": "EndlessSpace",
           "enabled": true,
-          "Size": [40, 0, 40, 0],
+          "Size": [50, 0, 50, 0],
           "View Distance": 100
         }
       ],

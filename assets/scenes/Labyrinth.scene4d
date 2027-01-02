@@ -3,32 +3,12 @@
   "version": 1,
   "name": "Labyrinth",
   "environment": {
-    "Sky Top": [
-      0.16,
-      0.3,
-      0.62,
-      1
-    ],
-    "Sky Horizon": [
-      0.74,
-      0.8,
-      0.9,
-      1
-    ],
-    "Ground": [
-      0.28,
-      0.27,
-      0.3,
-      1
-    ],
+    "Sky Top": [0.16, 0.3, 0.62, 1],
+    "Sky Horizon": [0.74, 0.8, 0.9, 1],
+    "Ground": [0.28, 0.27, 0.3, 1],
     "Ambient": 0.55,
     "Fog Density": 0.025,
-    "Gravity": [
-      0,
-      -9.81,
-      0,
-      0
-    ],
+    "Gravity": [0, -9.81, 0, 0],
     "Passthrough": false
   },
   "objects": [
@@ -36,37 +16,15 @@
       "id": 1,
       "name": "Sun",
       "active": true,
-      "position": [
-        0,
-        10,
-        0,
-        0
-      ],
-      "rotation": [
-        -37.0045,
-        -22.76048,
-        -33.82585,
-        0,
-        0,
-        0
-      ],
-      "scale": [
-        1,
-        1,
-        1,
-        1
-      ],
+      "position": [0, 10, 0, 0],
+      "rotation": [-37.0045, -22.76048, -33.82585, 0, 0, 0],
+      "scale": [1, 1, 1, 1],
       "components": [
         {
           "type": "Light",
           "enabled": true,
           "Type": "Directional",
-          "Color": [
-            1,
-            0.96,
-            0.88,
-            1
-          ],
+          "Color": [1, 0.96, 0.88, 1],
           "Intensity": 2.2,
           "Range": 8
         }
@@ -77,66 +35,29 @@
       "id": 4,
       "name": "Terrain",
       "active": true,
-      "position": [
-        0,
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "scale": [
-        200,
-        0.01,
-        200,
-        200
-      ],
+      "position": [0, 0, 0, 0],
+      "rotation": [0, 0, 0, 0, 0, 0],
+      "scale": [200, 0.01, 200, 200],
       "components": [
         {
           "type": "MeshRenderer",
           "enabled": true,
           "Mesh": "Terrain",
           "Material": "",
-          "Color": [
-            0.8,
-            0.8,
-            0.82,
-            1
-          ],
+          "Color": [0.8, 0.8, 0.82, 1],
           "Texture": "",
           "Normal Map": "",
           "Normal Strength": 1,
           "Mapping": "Fit Object",
           "Texture Size": 1,
-          "Texture Offset": [
-            0,
-            0,
-            0,
-            0
-          ],
+          "Texture Offset": [0, 0, 0, 0],
           "Pixelated": false,
           "Pattern": "Grid",
-          "Pattern Color": [
-            0.45,
-            0.45,
-            0.5,
-            1
-          ],
+          "Pattern Color": [0.45, 0.45, 0.5, 1],
           "Pattern Size": 0.5,
           "Roughness": 0.5,
           "Specular": 0.4,
-          "Emissive": [
-            0,
-            0,
-            0,
-            1
-          ],
+          "Emissive": [0, 0, 0, 1],
           "Emission": 0,
           "Shader": "",
           "Properties": [],
@@ -153,18 +74,8 @@
           "type": "Collider",
           "enabled": true,
           "Shape": "Terrain",
-          "Center": [
-            0,
-            0,
-            0,
-            0
-          ],
-          "Size": [
-            1,
-            1,
-            1,
-            1
-          ],
+          "Center": [0, 0, 0, 0],
+          "Size": [1, 1, 1, 1],
           "Radius": 0.5,
           "Friction": 0.5,
           "Bounciness": 0.1,
@@ -179,26 +90,9 @@
       "id": 10,
       "name": "Start Spot",
       "active": true,
-      "position": [
-        -17.5,
-        0,
-        -17.5,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "scale": [
-        1,
-        1,
-        1,
-        1
-      ],
+      "position": [-17.5, 0, -17.5, 0],
+      "rotation": [0, 0, 0, 0, 0, 0],
+      "scale": [1, 1, 1, 1],
       "components": [
         {
           "type": "StartSpot",
@@ -215,26 +109,9 @@
       "id": 11,
       "name": "Start Spot",
       "active": true,
-      "position": [
-        17.5,
-        0,
-        17.5,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "scale": [
-        1,
-        1,
-        1,
-        1
-      ],
+      "position": [17.5, 0, 17.5, 0],
+      "rotation": [0, 0, 0, 0, 0, 0],
+      "scale": [1, 1, 1, 1],
       "components": [
         {
           "type": "StartSpot",
@@ -251,26 +128,9 @@
       "id": 12,
       "name": "Start Spot",
       "active": true,
-      "position": [
-        17.5,
-        0,
-        -17.5,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "scale": [
-        1,
-        1,
-        1,
-        1
-      ],
+      "position": [17.5, 0, -17.5, 0],
+      "rotation": [0, 0, 0, 0, 0, 0],
+      "scale": [1, 1, 1, 1],
       "components": [
         {
           "type": "StartSpot",
@@ -287,26 +147,9 @@
       "id": 13,
       "name": "Start Spot",
       "active": true,
-      "position": [
-        -17.5,
-        0,
-        17.5,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "scale": [
-        1,
-        1,
-        1,
-        1
-      ],
+      "position": [-17.5, 0, 17.5, 0],
+      "rotation": [0, 0, 0, 0, 0, 0],
+      "scale": [1, 1, 1, 1],
       "components": [
         {
           "type": "StartSpot",
@@ -323,30 +166,48 @@
       "id": 20,
       "name": "Labyrinth",
       "active": true,
-      "position": [
-        0,
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "scale": [
-        1,
-        1,
-        1,
-        1
-      ],
+      "position": [0, 0, 0, 0],
+      "rotation": [0, 0, 0, 0, 0, 0],
+      "scale": [1, 1, 1, 1],
       "components": [
         {
           "type": "Labyrinth",
-          "enabled": true
+          "enabled": true,
+          "Columns": 20,
+          "Rows": 8,
+          "Seed": 0,
+          "Cell Size": 5,
+          "Wall Height": 5,
+          "Wall Thickness": 1.2,
+          "W Range": 4,
+          "W Gap": 2,
+          "Loops": 0.08,
+          "Place Players": true,
+          "Wall 1": "Wall_1-textured",
+          "Wall 2": "Wall_2-textured",
+          "Wall 3": "",
+          "Prop 1": "Scrap_2-textured",
+          "Prop 2": "Scrap_3-textured",
+          "Prop 3": "scrap_1",
+          "Prop 4": "Rumble_1",
+          "Prop 5": "Rumble_2",
+          "Prop 6": "Monolith_3-textured",
+          "Landmark 1": "Building_1",
+          "Landmark 2": "Building_2",
+          "Landmark 3": "Building_3",
+          "Goal": "Monolith_2-textured",
+          "Carvable Buildings": 8,
+          "Building W Size": 3.5,
+          "Carvable 1": "Building_1",
+          "Carvable 2": "Building_2",
+          "Carvable 3": "Building_3",
+          "Weapons": 10,
+          "Weapon 1": "Shotgun",
+          "Weapon 2": "SMG",
+          "Weapon 3": "Assault Rifle",
+          "Weapon 4": "Sniper Rifle",
+          "Weapon 5": "Revolver",
+          "Weapon 6": ""
         }
       ],
       "children": []

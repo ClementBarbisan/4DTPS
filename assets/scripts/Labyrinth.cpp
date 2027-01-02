@@ -207,12 +207,6 @@ void Labyrinth::Build(Scene& scene) {
         Place(scene, model, Middle(x, z) + aside * (cell * 0.25f) + Vec4(0, 0, 0, Between(-range, range) * 0.6f), Vec4(std::max(size.x, size.z), size.y, std::min(size.x, size.z), range), turn, true);
     }
 
-    // Buildings outside, seen over the walls at every W
-    for (int i = 0; i < 4; i++) {
-        const float size = height * 2.4f, x = wide * 0.5f + size * 0.7f, z = deep * 0.5f + size * 0.7f;
-        Place(scene, landmarks[i % kLandmarks], Vec4(i % 2 ? x : -x, -0.1f, i / 2 ? z : -z, 0), Vec4(size, size, size * 0.8f, range * 6), 90.0f * i, true);
-    }
-
     goalAt = Middle(gx, gz) + Vec4(0, 0, 0, (Chance(2) ? 1 : -1) * range * 0.6f);
     if (GameObject* g = Place(scene, goal, goalAt, Vec4(cell * 0.25f, height * 0.9f, cell * 0.25f, range), 0, true))
         if (auto* look = g->Get<MeshRenderer>()) { look->emissive = Vec4(1, 0.75f, 0.25f, 1); look->emission = 0.35f; }
